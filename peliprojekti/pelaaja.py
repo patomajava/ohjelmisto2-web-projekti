@@ -102,5 +102,5 @@ class Pelaaja():
     def serialisoi_esineet(self):
         self.esineet_serialisoitu = []
         for esine in self.esineet:
-            self.esineet_serialisoitu.append(esine.id)
+            self.esineet_serialisoitu.append(esine.nimi)
         return self.esineet_serialisoitu

@@ -289,11 +289,12 @@ def pelin_data_hae(pelaaja, tarinateksti, valikko):
         "ikä": pelaaja.ika,
         "sijainti": f"Sijainti: {pelaaja.sijainti.nimi}",
         "tarinateksti": tarinateksti,
-        "esineet_ja_mekanismit": pelaaja.serialisoi_esineet(),
+        "esineet_ja_mekanismit": [esine.nimi for esine in pelaaja.sijainti.esineet] + [mekanismi.nimi for mekanismi in pelaaja.sijainti.mekanismit],
         "tavaraluettelotila": pelaaja.tilavuus,
         "valikko": pelaaja.nykyinen_valikko,
         "tieto2": valikko,
         "tavaraluettelo": [esine.nimi for esine in pelaaja.esineet]
+
     }
 
     for huone in Huone.lista_huoneista:
