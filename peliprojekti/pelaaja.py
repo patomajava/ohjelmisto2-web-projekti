@@ -50,8 +50,6 @@ class Pelaaja():
             tarinateksti += ("\nEtelään on pääsy estetty.")
         if self.sijainti.lansi_estetty == True:
             tarinateksti += ("\nLänteen on pääsy estetty.")
-        tarinateksti += self.sijainti.luettele_esineet()
-        tarinateksti += self.sijainti.luettele_mekanismit()
 
         tarinateksti += (f"\nPohjoisessa on {self.sijainti.pohjoisessa.nimi}. Idässä on {self.sijainti.idassa.nimi}. Etelässä on {self.sijainti.etelassa.nimi}. Lännessä on {self.sijainti.lannessa.nimi}.")
         return tarinateksti
