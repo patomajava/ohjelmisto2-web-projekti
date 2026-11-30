@@ -4,7 +4,10 @@ def initializeGame():
     return peli_uusi()
 
 def getGameState(valinta):
-    return pelaajan_vuoro(valinta)
+    pelin_tiedot = pelaajan_vuoro(valinta)
+
+    tiedot = None
+    return pelin_tiedot
 
     tiedot = {
         "nykyinen_huone": "Huone1",

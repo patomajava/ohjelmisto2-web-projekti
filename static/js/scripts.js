@@ -66,7 +66,7 @@ async function paivitaPeli(valinta) {
 // Seuraavat funktiot päivittävät eri kohtia pelialueesta
 function nykyinen_huone(data) {
     const tekstilaatikko = document.getElementById("nykyinen_huone");
-    tekstilaatikko.textContent = data.nykyinen_huone;
+    tekstilaatikko.textContent = data.sijainti;
     return
 }
 
@@ -80,9 +80,9 @@ function kontrollit(data) {
     const kontrollit = document.getElementById("kontrollit");
     kontrollit.replaceChildren();
     
-    for (let i in data.kontrollit) {
+    for (let i in data.tieto2) {
         const item = document.createElement("li");
-        item.textContent = data.kontrollit[i];
+        item.textContent = data.tieto2[i];
         kontrollit.appendChild(item);
     }
     return

@@ -177,33 +177,33 @@ def peli_lataa(tallennus):
 @app.route("/pelaajan_vuoro/<numerovalinta>") # DEBUG - FLASK ON LOPULLISESSA VERSIOSSA ERIKSEEN?
 def pelaajan_vuoro(numerovalinta): # Jokainen pelaajan valinta kulkee tämän funktion kautta.
     tarinateksti = (f"Olette {pelaaja.sijainti.prepositio}.")
-    tieto2 = ""
+    valikko = [""]
     numerovalinta = int(numerovalinta)
 
     if pelaaja.nykyinen_valikko == "pelaajavalikko":
-        tieto2 = "1. Liiku\n2. Katso ympärille\n3. Käytä esine tavaraluettelossa\n4. Nouki esine ympäristöstä\n5. Vuorovaikuta mekanismin kanssa\n0. Tallenna peli"
+        valikko = ["Liiku", "Katso ympärille", "Käytä esine tavaraluettelossa", "Nouki esine ympäristöstä", "Vuorovaikuta mekanismin kanssa"]
         if numerovalinta == 1: # Liiku
             pelaaja.nykyinen_valikko = "liikkuminen"
             tarinateksti = "Mihin suuntaan haluatte liikkua?"
-            tieto2 =  "1: pohjoinen\n2: itä\n3: etelä\n4: länsi"
+            valikko =  ["Pohjoinen", "Itä", "Etelä", "Länsi"]
 
         elif numerovalinta == 2: # Katso ympärille
             tarinateksti = pelaaja.katso_ymparille()
 
         elif numerovalinta == 3: # Käytä esine tavaraluettelossa
             pelaaja.nykyinen_valikko = "valitse esine"
-            tarinateksti = pelaaja.luettele_esineet()
-            tieto2 = "Valitkaa esinettä vastaava numero."
+            tarinateksti = "Valitkaa esinettä vastaava numero."
+            valikko = [pelaaja.luettele_esineet()]
 
         elif numerovalinta == 4: # Nouki esine ympäristöstä
             pelaaja.nykyinen_valikko = "nouki esine"
-            tarinateksti = pelaaja.sijainti.luettele_esineet()
-            tieto2 = "Valitkaa esinettä vastaava numero."
+            tarinateksti = "Valitkaa esinettä vastaava numero."
+            valikko = [pelaaja.sijainti.luettele_esineet()]
 
         elif numerovalinta == 5: # Vuorovaikuta mekanismin kanssa
             pelaaja.nykyinen_valikko = "vuorovaikuta mekanismin kanssa"
-            tarinateksti = pelaaja.sijainti.luettele_mekanismit()
-            tieto2 = "Valitkaa mekanismia vastaava numero."
+            tarinateksti = "Valitkaa mekanismia vastaava numero."
+            valikko = [pelaaja.sijainti.luettele_mekanismit()]
 
         elif numerovalinta == 0:
             tallenna_peli(pelaaja)
@@ -227,7 +227,7 @@ def pelaajan_vuoro(numerovalinta): # Jokainen pelaajan valinta kulkee tämän fu
         else:
             print("Invalidi valinta")
         tarinateksti = (f"Olette {pelaaja.sijainti.prepositio}.")
-        tieto2 = "1. Liiku\n2. Katso ympärille\n3. Käytä esine tavaraluettelossa\n4. Nouki esine ympäristöstä\n5. Vuorovaikuta mekanismin kanssa\n0. Tallenna peli"
+        valikko = ["Liiku", "Katso ympärille", "Käytä esine tavaraluettelossa", "Nouki esine ympäristöstä", "Vuorovaikuta mekanismin kanssa"]
 
         pelaaja.nykyinen_valikko = "pelaajavalikko"
 
@@ -235,7 +235,7 @@ def pelaajan_vuoro(numerovalinta): # Jokainen pelaajan valinta kulkee tämän fu
 
     elif pelaaja.nykyinen_valikko == "kaivinkone":
         tarinateksti = kaivinkone.toiminto(pelaaja, numerovalinta)
-        tieto2 = "1: Kahva vasemmalla\n2: Kahva edessänne\n3: Kahva etuoikealla\n4: Kahva keskioikealla\n5: Kahva oikealla\n6: Poljin vasemmalla\n7: Poljin keskellä\n8: Poljin oikealla\n9: Avaimet\n10: Nappi vieressänne\n0: POIS TÄÄLTÄ"
+        valikko = ["Kahva vasemmalla", "Kahva edessänne", "Kahva etuoikealla", "Kahva keskioikealla", "Kahva oikealla", "Poljin vasemmalla", "Poljin keskellä", "Poljin oikealla", "Avaimet", "Nappi vieressänne"]
 
     # -- TAVARALUETTELOVALIKKO (3) --
 
@@ -254,7 +254,7 @@ def pelaajan_vuoro(numerovalinta): # Jokainen pelaajan valinta kulkee tämän fu
                 print ("Numero ei ole listalla.")
                 pelaaja.nykyinen_valikko = "pelaajavalikko"
         tarinateksti = "Haluatteko käyttää vai pudottaa esineen?"
-        tieto2 = "1: Käytä\n2: Pudota"
+        valikko = ["Käytä", "Pudota"]
 
     # -- TAVARALUETTELON KÄYTÄ TAI PUDOTA -VALIKKO (3) --
 
@@ -268,7 +268,7 @@ def pelaajan_vuoro(numerovalinta): # Jokainen pelaajan valinta kulkee tämän fu
         else:
             print("Invalidi valinta")
             tarinateksti = (f"Olette {pelaaja.sijainti.prepositio}.")
-        tieto2 = "1. Liiku\n2. Katso ympärille\n3. Käytä esine tavaraluettelossa\n4. Nouki esine ympäristöstä\n5. Vuorovaikuta mekanismin kanssa\n0. Tallenna peli"
+        valikko = ["Liiku", "Katso ympärille", "Käytä esine tavaraluettelossa", "Nouki esine ympäristöstä", "Vuorovaikuta mekanismin kanssa"]
         pelaaja.nykyinen_valikko = "pelaajavalikko"
 
     # -- ESINEEN NOUKKIMISVALIKKO (4) --
@@ -288,7 +288,7 @@ def pelaajan_vuoro(numerovalinta): # Jokainen pelaajan valinta kulkee tämän fu
         except IndexError:
             print ("Numero ei ole listalla.")
         tarinateksti = (f"Olette {pelaaja.sijainti.prepositio}.")
-        tieto2 = "1. Liiku\n2. Katso ympärille\n3. Käytä esine tavaraluettelossa\n4. Nouki esine ympäristöstä\n5. Vuorovaikuta mekanismin kanssa\n0. Tallenna peli"
+        valikko = ["Liiku", "Katso ympärille", "Käytä esine tavaraluettelossa", "Nouki esine ympäristöstä", "Vuorovaikuta mekanismin kanssa"]
         pelaaja.nykyinen_valikko = "pelaajavalikko"
 
     # -- MEKANISMIVALIKKO (5) --
@@ -307,23 +307,23 @@ def pelaajan_vuoro(numerovalinta): # Jokainen pelaajan valinta kulkee tämän fu
         except IndexError:
             print ("Numero ei ole listalla.")
         tarinateksti = (f"Olette {pelaaja.sijainti.prepositio}.")
-        tieto2 = "1. Liiku\n2. Katso ympärille\n3. Käytä esine tavaraluettelossa\n4. Nouki esine ympäristöstä\n5. Vuorovaikuta mekanismin kanssa\n0. Tallenna peli"
+        valikko = ["Liiku", "Katso ympärille", "Käytä esine tavaraluettelossa","Nouki esine ympäristöstä", "Vuorovaikuta mekanismin kanssa"]
 
-    return pelin_data_hae(pelaaja, tarinateksti, tieto2)
+    return pelin_data_hae(pelaaja, tarinateksti, valikko)
 # --------------------------
 
 # # -- Tallentaminen --
 
-def pelin_data_hae(pelaaja, tarinateksti, tieto2):
+def pelin_data_hae(pelaaja, tarinateksti, valikko):
     tallennus_data = {
-        "pelaajan nimi": pelaaja.nimi,
-        "pelaajan ikä": pelaaja.ika,
-        "pelaajan esineet": pelaaja.serialisoi_esineet(),
-        "pelaajan tavaraluettelotila": pelaaja.tilavuus,
-        "pelaajan sijainti": pelaaja.sijainti.id,
-        "pelaajan valikko": pelaaja.nykyinen_valikko,
+        "nimi": pelaaja.nimi,
+        "ikä": pelaaja.ika,
+        "sijainti": f"Sijainti: {pelaaja.sijainti.nimi}",
         "tarinateksti": tarinateksti,
-        "tieto2": tieto2
+        "esineet_ja_mekanismit": pelaaja.serialisoi_esineet(),
+        "tavaraluettelo": pelaaja.tilavuus,
+        "valikko": pelaaja.nykyinen_valikko,
+        "tieto2": valikko
     }
 
     for huone in Huone.lista_huoneista:
