@@ -93,10 +93,9 @@ class Pelaaja():
 
     def luettele_esineet(self):
         numero = 0
-        tarinateksti = ("\nTeillä on seuraavat esineet:")
         for esine in self.esineet:
             numero += 1
-            tarinateksti += (f"{numero}: {esine.nimi}")
+            tarinateksti = (esine.nimi)
         return tarinateksti
 
     def serialisoi_esineet(self):
