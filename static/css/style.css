@@ -1,228 +1,666 @@
-/* Värit ja fontit */
+/* =========================================================
+   CSS VARIABLES
+   ========================================================= */
+
 :root {
-    --tausta: #f5f5f5;
-    --paneeli: #ffffff;
-    --paneeli-vaalea: #eeeeee;
-    --reuna: #d5d5d5;
-    --teksti: #222222;
-    --himmea: #666666;
-    --korostus: #444444;
-    --paa: #555555;
-    --vaara: #777777;
-    --fontti: "Google Sans", Arial, sans-serif;
+    /* Background colors */
+    --bg-main: #111411;
+    --bg-secondary: #191d19;
+    --bg-panel: rgba(25, 29, 25, 0.94);
+    --bg-panel-light: rgba(39, 43, 36, 0.85);
+    --bg-input: #101310;
+
+    /* Main colors */
+    --color-text: #e5dfd0;
+    --color-text-muted: #a39d8d;
+    --color-sand: #b6a17e;
+    --color-rust: #a65c38;
+    --color-rust-dark: #713c29;
+    --color-danger: #a43f3f;
+    --color-water: #55bfc1;
+    --color-water-dark: #347f82;
+    --color-green: #78845b;
+
+    /* Borders */
+    --border-main: rgba(182, 161, 126, 0.25);
+    --border-strong: rgba(182, 161, 126, 0.5);
+
+    /* Effects */
+    --shadow-main: 0 10px 35px rgba(0, 0, 0, 0.55);
+    --shadow-glow: 0 0 15px rgba(85, 191, 193, 0.12);
+
+    /* Layout */
+    --content-width: 1100px;
+    --border-radius: 4px;
+
+    /* Typography */
+    --font-main: "Segoe UI", Arial, sans-serif;
+    --font-heading: "Trebuchet MS", Arial, sans-serif;
+    --font-mono: "Courier New", monospace;
 }
 
+
+/* =========================================================
+   GLOBAL RESET
+   ========================================================= */
+
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    margin: 0;
-    background-color: var(--tausta);
-    color: var(--teksti);
-    font-family: var(--fontti);
-    font-size: 18px;
-    line-height: 1.6;
+html {
+    scroll-behavior: smooth;
 }
 
-h1, h2, h3 {
-    margin: 0 0 14px 0;
+body {
+    min-height: 100vh;
+    font-family: var(--font-main);
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--color-text);
+
+    background-color: var(--bg-main);
+
+    background-image:
+        linear-gradient(
+            rgba(12, 15, 12, 0.82),
+            rgba(12, 15, 12, 0.94)
+        ),
+        url("images/main-background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+
+/* =========================================================
+   TYPOGRAPHY
+   ========================================================= */
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 1px;
+    color: var(--color-sand);
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: 1.55rem;
+    margin-bottom: 18px;
+}
+
+h3 {
+    font-size: 1.15rem;
+    margin-bottom: 15px;
 }
 
 p {
-    margin: 0 0 20px 0;
+    margin-bottom: 15px;
+    color: var(--color-text);
 }
 
-/* Väliaikainen navigointi (poistetaan myöhemmin) */
-.valiaikainen-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 18px;
-    padding: 8px 24px;
-    background-color: #eeeeee;
-    border-bottom: 1px dashed var(--reuna);
-    font-size: 14px;
+strong {
+    color: var(--color-sand);
 }
 
-.valiaikainen-nav a {
-    color: var(--korostus);
+a {
+    color: var(--color-water);
+    text-decoration: none;
+    transition: color 0.2s ease;
 }
 
-/* Sivu ja paneelit */
+a:hover {
+    color: #8de4e4;
+}
+
+
+/* =========================================================
+   PAGE LAYOUT
+   ========================================================= */
+
 .sivu {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 32px 24px 48px 24px;
+    width: min(90%, var(--content-width));
+    margin: 60px auto;
+    padding-bottom: 50px;
 }
 
 .sivun-otsikko {
-    margin-bottom: 28px;
-    padding: 28px 24px;
-    background-color: var(--paneeli);
-    border: 1px solid var(--reuna);
-    border-bottom: 4px solid var(--korostus);
-    border-radius: 10px;
-    font-size: 48px;
     text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid var(--border-strong);
+
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.8);
 }
 
-.paneeli, .tekstilaatikko, .sivupaneeli, .peli-ylapalkki {
-    background-color: var(--paneeli);
-    border: 1px solid var(--reuna);
-    border-radius: 10px;
+.sivun-otsikko::after {
+    content: "";
+    display: block;
+
+    width: 75px;
+    height: 3px;
+
+    margin: 18px auto 0;
+
+    background: var(--color-rust);
+}
+
+
+/* =========================================================
+   TEMPORARY NAVIGATION
+   ========================================================= */
+
+.valiaikainen-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px 22px;
+
+    padding: 15px 20px;
+
+    background: rgba(10, 13, 10, 0.95);
+    border-bottom: 1px solid var(--border-main);
+
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.valiaikainen-nav span {
+    color: var(--color-text-muted);
+}
+
+.valiaikainen-nav a {
+    color: var(--color-sand);
+    transition: color 0.2s ease;
+}
+
+.valiaikainen-nav a:hover {
+    color: var(--color-water);
+}
+
+
+/* =========================================================
+   PANELS
+   ========================================================= */
+
+.paneeli,
+.tekstilaatikko,
+.sivupaneeli {
+    position: relative;
+
+    padding: 30px;
+
+    background: var(--bg-panel);
+    border: 1px solid var(--border-main);
+    border-left: 3px solid var(--color-rust);
+
+    border-radius: var(--border-radius);
+
+    box-shadow: var(--shadow-main);
+    backdrop-filter: blur(8px);
 }
 
 .paneeli {
-    margin-bottom: 28px;
-    padding: 28px 32px;
+    margin-bottom: 30px;
 }
 
-.paneeli h2, .tekstilaatikko h2 {
-    color: var(--korostus);
+.paneeli h2:not(:first-child) {
+    margin-top: 35px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border-main);
 }
 
-.tarinateksti, .tekstilaatikko p {
-    max-width: 70ch;
-    font-family: var(--fontti-tarina);
-    font-size: 18px;
-    line-height: 1.6;
+.paneeli p:last-child {
+    margin-bottom: 0;
 }
+
+
+/* =========================================================
+   STORY TEXT
+   ========================================================= */
+
+.tarinateksti {
+    padding: 20px 24px;
+
+    background: rgba(0, 0, 0, 0.22);
+
+    border-left: 2px solid var(--color-water-dark);
+}
+
+.tarinateksti p {
+    color: #d3ccbb;
+    line-height: 1.9;
+}
+
+.tarinateksti p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
 
 .nappirivi {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 16px;
-}
+    gap: 15px;
 
-.nappi, .grid-item {
-    background-color: var(--paneeli-vaalea);
-    color: var(--teksti);
-    border: 1px solid var(--reuna);
-    border-radius: 10px;
-    font-family: var(--fontti);
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.nappi:hover, .grid-item:hover {
-    border-color: var(--korostus);
+    margin-top: 30px;
 }
 
 .nappi {
-    min-width: 180px;
-    padding: 14px 28px;
-    font-size: 18px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 150px;
+    padding: 13px 25px;
+
+    background: #292d27;
+    color: var(--color-text);
+
+    border: 1px solid var(--border-strong);
+    border-radius: var(--border-radius);
+
+    font-family: var(--font-main);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.nappi:hover {
+    background: #3b4036;
+    border-color: var(--color-sand);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.nappi:active {
+    transform: translateY(0);
 }
 
 .nappi-paa {
-    background-color: var(--paa);
-    border-color: var(--paa);
-    color: white;
+    background: var(--color-rust-dark);
+    border-color: var(--color-rust);
+    color: #fff0dc;
+}
+
+.nappi-paa:hover {
+    background: var(--color-rust);
+    border-color: #d1845c;
 }
 
 .nappi-poistu {
-    min-width: 0;
-    padding: 10px 22px;
-    background-color: transparent;
-    border-color: var(--vaara);
-    color: var(--vaara);
+    background: #572c27;
+    border-color: var(--color-danger);
 }
 
-.ohjeet {
-    max-height: 420px;
-    overflow-y: auto;
+.nappi-poistu:hover {
+    background: #813b34;
+    border-color: #c45a50;
 }
 
-/* pelaajan_tiedot.html */
+
+/* =========================================================
+   FORMS
+   ========================================================= */
+
 .lomake-sivu {
-    max-width: 560px;
+    max-width: 650px;
 }
 
 .lomake {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 25px;
+}
+
+.lomake-kuvaus {
+    color: var(--color-text-muted);
+    margin-bottom: 25px;
 }
 
 .kentta {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    color: var(--himmea);
+    gap: 8px;
 }
 
-.kentta input {
-    padding: 12px 14px;
-    background-color: var(--tausta);
-    color: var(--teksti);
-    border: 1px solid var(--reuna);
-    border-radius: 10px;
-    font-size: 18px;
+.kentta label {
+    color: var(--color-sand);
+    font-weight: 700;
+    letter-spacing: 0.5px;
 }
 
-/* peli.html) */
+input[type="text"],
+select {
+    width: 100%;
+    padding: 14px 16px;
+
+    background: var(--bg-input);
+    color: var(--color-text);
+
+    border: 1px solid var(--border-strong);
+    border-radius: var(--border-radius);
+
+    font-family: var(--font-main);
+    font-size: 15px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+input[type="text"]::placeholder {
+    color: #77776d;
+}
+
+input[type="text"]:focus,
+select:focus {
+    border-color: var(--color-water);
+    box-shadow: var(--shadow-glow);
+}
+
+select {
+    cursor: pointer;
+}
+
+select option {
+    background: var(--bg-secondary);
+    color: var(--color-text);
+}
+
+
+/* =========================================================
+   GAME SCREEN
+   ========================================================= */
+
 .peli-sivu {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    max-width: 1200px;
-}
-
-.peli-ylapalkki {
-    display: flex;
-    justify-content: space-between;
-    padding: 12px 20px;
+    width: min(95%, 1400px);
+    margin-top: 35px;
 }
 
 .tekstilaatikko {
-    min-height: 260px;
-    padding: 28px 32px;
+    margin-bottom: 25px;
+    border-left-color: var(--color-water-dark);
 }
+
+.tekstilaatikko h2 {
+    color: var(--color-water);
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+}
+
+#tarinateksti {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--color-text);
+    margin-top: 15px;
+}
+
+
+/* Game instructions */
+
+#kontrollit {
+    margin: 20px 0 0 25px;
+    padding-left: 15px;
+
+    color: var(--color-text-muted);
+}
+
+#kontrollit li {
+    padding: 4px 0;
+}
+
+#kontrollit li::marker {
+    color: var(--color-water);
+}
+
+
+/* =========================================================
+   GAME PLAY AREA
+   ========================================================= */
 
 .peli-alue {
     display: grid;
-    grid-template-columns: 1fr 2fr 1fr;
-    gap: 16px;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(220px, 0.9fr)
+        minmax(0, 1fr);
+
+    gap: 20px;
+    align-items: stretch;
 }
 
 .sivupaneeli {
-    padding: 16px 20px;
-    color: var(--himmea);
-    font-size: 15px;
+    min-height: 320px;
+    background: var(--bg-panel);
 }
 
 .sivupaneeli h3 {
-    color: var(--korostus);
-    font-family: var(--fontti);
-    font-size: 17px;
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid var(--border-main);
+
+    color: var(--color-sand);
 }
 
-.sivupaneeli ul {
-    margin: 0;
-    padding-left: 20px;
+.sivupaneeli ol {
+    list-style: none;
 }
+
+.sivupaneeli li {
+    padding: 10px 12px;
+    margin-bottom: 8px;
+
+    background: rgba(0, 0, 0, 0.22);
+
+    border-left: 2px solid var(--color-green);
+
+    color: var(--color-text);
+}
+
+
+/* =========================================================
+   GAME BUTTON GRID
+   ========================================================= */
 
 .grid-container {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(65px, auto);
+
     gap: 12px;
+    align-content: center;
+
+    padding: 20px;
+
+    background: rgba(15, 18, 15, 0.92);
+
+    border: 1px solid var(--border-main);
+    border-radius: var(--border-radius);
+
+    box-shadow: var(--shadow-main);
 }
 
-.grid-item {
-    min-height: 64px;
-    font-size: 24px;
+.pelinappi {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 65px;
+
+    background: #252a24;
+    color: var(--color-sand);
+
+    border: 1px solid var(--border-strong);
+    border-radius: var(--border-radius);
+
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
 }
 
-/* Pienet näytöt */
-@media (max-width: 700px) {
+.pelinappi:hover {
+    background: var(--color-water-dark);
+    color: white;
+
+    border-color: var(--color-water);
+
+    transform: translateY(-2px);
+}
+
+.pelinappi:active {
+    transform: scale(0.96);
+}
+
+
+/* =========================================================
+   GAME EXIT BAR
+   ========================================================= */
+
+.peli-alapalkki {
+    display: flex;
+    justify-content: flex-start;
+
+    margin-top: 25px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border-main);
+}
+
+
+/* =========================================================
+   BUTTON AND INPUT ACCESSIBILITY
+   ========================================================= */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--color-water);
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #101310;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #44483c;
+    border: 2px solid #101310;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-rust);
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN - TABLETS
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .peli-alue {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .grid-container {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .sivupaneeli {
+        min-height: 200px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN - MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        background-attachment: scroll;
+    }
 
     .sivu {
-        padding: 20px 14px 36px 14px;
+        width: 94%;
+        margin: 30px auto;
     }
 
     .sivun-otsikko {
-        font-size: 30px;
+        margin-bottom: 25px;
+    }
+
+    .paneeli,
+    .tekstilaatikko,
+    .sivupaneeli {
+        padding: 20px;
+    }
+
+    .valiaikainen-nav {
+        gap: 10px 15px;
+        padding: 12px;
+        font-size: 12px;
+    }
+
+    .nappirivi {
+        flex-direction: column;
+    }
+
+    .nappi {
+        width: 100%;
     }
 
     .peli-alue {
@@ -230,23 +668,39 @@ p {
     }
 
     .grid-container {
-        order: -1;
-        gap: 8px;
+        grid-column: auto;
+        grid-row: auto;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .nappi {
+    .peli-alapalkki {
+        justify-content: center;
+    }
+
+    .peli-alapalkki .nappi {
         width: 100%;
     }
+
+    .tarinateksti {
+        padding: 15px;
+    }
+
 }
 
-.kentta select {
-    padding: 16px 14px;
-    min-height: 56px;
-    background-color: var(--tausta);
-    color: var(--teksti);
-    border: 1px solid var(--reuna);
-    border-radius: 10px;
-    font-family: var(--fontti);
-    font-size: 18px;
-    cursor: pointer;
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
 }
