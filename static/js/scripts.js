@@ -80,9 +80,9 @@ function kontrollit(data) {
     const kontrollit = document.getElementById("kontrollit");
     kontrollit.replaceChildren();
     
-    for (let i in data.tieto2) {
+    for (let i in data.kontrollit) {
         const item = document.createElement("li");
-        item.textContent = data.tieto2[i];
+        item.textContent = data.kontrollit[i];
         kontrollit.appendChild(item);
     }
     return
