@@ -20,7 +20,7 @@ valintanapit?.forEach(nappi => {
 async function uusiPeli() {
     
     try {
-        const response = await fetch(`uusi_peli`)
+        const response = await fetch(`uusi_peli_lataus`)
         if (!response.ok) {
             throw new Error("HTTP-virhe. Koodi: " + response.status);
         }
