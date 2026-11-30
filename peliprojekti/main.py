@@ -78,6 +78,15 @@ lore_dump = Luettava("Ramin lappu 0", 0.2, "Lapussa lukee: 'Niin se sitten meni.
 tikkaat = Esine("Tikkaat", 10, "Uimataidottomat pääsevät näillä korkeuksiin.")
 malja = Luettava("Graalin malja", 1, "\n¨'-.    VOITITTE         ,-^-.__,,_,.-'-.___\n     `^-._+' .   `+_,--'\n      PELIN_,.--''\nOlette saaneet vettä janoonne. Juodessanne graalista mietitte, onko avaruutta enää edes olemassa.\nVoitte jatkaa pelaamista, jos jotain jäi hampaan väliin.", True)
 
+
+# Voiko huoneiden nimet muuttaa? Tää oli horror selvittää
+huone_2_4.lisaa_esine(rami_lappu_1)
+huone_3_4.lisaa_esine(rami_lappu_2)
+huone_3_4.lisaa_esine(irene_kirja)
+huone_u_1.lisaa_esine(lore_dump)
+huone_6_4.lisaa_esine(tikkaat)
+maali.lisaa_esine(malja)
+
 # -- Mekanismit (eivät muutu tallennustiedoston mukaan, joten lisätään täällä) --
 
 kasa = Este("Kasa huonekaluja", huone_3_3, "Siirsitte huonekalut pois etuoven tieltä. Kova urakka. Eivätpä estäneet tulvaa. Eivätkä janovuosia.", True, "auto", False, "auto", "auto")
@@ -315,15 +324,17 @@ def pelaajan_vuoro(numerovalinta): # Jokainen pelaajan valinta kulkee tämän fu
 # # -- Tallentaminen --
 
 def pelin_data_hae(pelaaja, tarinateksti, valikko):
+
     tallennus_data = {
         "nimi": pelaaja.nimi,
         "ikä": pelaaja.ika,
         "sijainti": f"Sijainti: {pelaaja.sijainti.nimi}",
         "tarinateksti": tarinateksti,
         "esineet_ja_mekanismit": pelaaja.serialisoi_esineet(),
-        "tavaraluettelo": pelaaja.tilavuus,
+        "tavaraluettelotila": pelaaja.tilavuus,
         "valikko": pelaaja.nykyinen_valikko,
-        "tieto2": valikko
+        "tieto2": valikko,
+        "tavaraluettelo": [esine.nimi for esine in pelaaja.esineet]
     }
 
     for huone in Huone.lista_huoneista:
