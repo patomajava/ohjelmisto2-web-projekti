@@ -65,31 +65,28 @@ pelaaja = Pelaaja("Tilapäinen", huone_2_2, 20)
 # -- UUSI PELI --
 
 def peli_uusi(pelaajan_nimi, pelaajan_ika): # Uusi peli toimii, kuten pelin lataaminen yhtä poikkeusta lukuunottamatta
-    if pelaajan_nimi == "peli_uusi" and int(pelaajan_ika) == 1000: # DEBUG - KOMMENTOI LOPULLISESSA VERSIOSSA - AINA, KUN PELIN ESINEISIIN TAI PELAAJAN TILAAN TEKEE MUUTOKSEN KOODISSA, TÄLLÄ "COMPILATAAN" PELI
-        huone_2_4.lisaa_esine(rami_lappu_1)
-        huone_3_4.lisaa_esine(rami_lappu_2)
-        huone_3_4.lisaa_esine(irene_kirja)
-        huone_u_1.lisaa_esine(lore_dump)
-        huone_6_4.lisaa_esine(tikkaat)
-        maali.lisaa_esine(malja)
 
-        # Jotta pelaajan vuoro -funktio voisi lukea ja mutatoida näitä:
-        global pelaaja
+    # Jotta pelaajan vuoro -funktio voisi lukea ja mutatoida näitä:
+    global pelaaja
 
-        # Pyyhitään vanha data.
-        pelaaja.nimi = pelaajan_nimi
-        pelaaja.ika = pelaajan_ika
-        pelaaja.sijainti = huone_2_2
-        pelaaja.esineet = []
-        pelaaja.tilavuus = 0
-        pelaaja.nykyinen_valikko = "pelaajavalikko"
+    # Pyyhitään vanha data.
+    pelaaja.nimi = pelaajan_nimi
+    pelaaja.ika = pelaajan_ika
+    pelaaja.sijainti = huone_2_2
+    pelaaja.esineet = []
+    pelaaja.tilavuus = 0
+    pelaaja.nykyinen_valikko = "pelaajavalikko"
 
-        tallenna_peli(pelaaja)
+    tallenna_peli(pelaaja)
 
-    else:
-        pelin_data = peli_lataa("peli_uusi.json")
-        pelaaja.nimi = pelaajan_nimi
-        pelaaja.ika = pelaajan_ika
+    # else:
+    #     pelin_data = peli_lataa("peli_uusi.json")
+    #     pelaaja.nimi = pelaajan_nimi
+    #     pelaaja.ika = pelaajan_ika
+
+    rami_lappu_1.teksti = (f"Lapussa lukee: '{pelaaja.nimi}, minun lähdettyäni olet ainoa sielu koko kylässä.\nEn ole dorka; tiedän, että huomasit, kuinka varastin pressan huvilasta juomavettä kaikki nämä vuodet. Aion jättää tämän tiedon sinulle, hyvä ystäväni. Eksäni talossa on lisää tietoa. Ainoa nainen koko rakennuksessa.'")
+    rami_lappu_2.teksti = (f"Lapussa lukee: '{pelaaja.nimi}, pressan huvilaan on kolme reittiä. Ikkuna, seinästä läpi tai piilotettu, maanalainen tunneli. Aukinainen ikkuna on rakennuksen eteläisessä seinässä, heikko muuraus pohjoisessa ja tunneli on kadun lähellä piilossa.'")
+      
     return pelin_data_hae(pelaaja, "Nukuitte niin huonosti...", "1. Liiku\n2. Katso ympärille\n3. Käytä esine tavaraluettelossa\n4. Nouki esine ympäristöstä\n5. Vuorovaikuta mekanismin kanssa\n0. Tallenna peli" )
 
 

@@ -1,7 +1,7 @@
 from peliprojekti.main import peli_uusi, pelaajan_vuoro
 
-def initializeGame():
-    return peli_uusi()
+def initializeGame(nimi, ika):
+    return peli_uusi(nimi, ika)
 
 def getGameState(valinta):
     pelin_tiedot = pelaajan_vuoro(valinta)

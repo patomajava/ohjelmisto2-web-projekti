@@ -14,6 +14,7 @@ def peli_uusi():
 
         nimi = request.form.get("pelaajan_nimi")
         ika = request.form.get("pelaajan_ika")
+        initializeGame(nimi, ika)
 
         return render_template("/peli.html", nimi=nimi, ika=ika)
 
