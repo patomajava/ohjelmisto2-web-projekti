@@ -5,43 +5,6 @@ from peliprojekti.mekanismit import Mekanismi, Este, Kaivinkone
 from peliprojekti.pelaaja import Pelaaja
 import glob
 
-from flask import Flask, request # DEBUG - FLASK ON LOPULLISESSA VERSIOSSA ERIKSEEN?
-
-app = Flask(__name__) # DEBUG - FLASK ON LOPULLISESSA VERSIOSSA ERIKSEEN?
-
-# def paavalikko():
-#     while True:
-#         try:
-#             numerovalinta = input ("\nMinkä komennon haluatte suorittaa?\n1: Uusi peli\n2: Lataa peli\n3: Poistu pelistä\nVastaus: ")
-#             break
-#         except ValueError:
-#             print ("Kirjoittakaa joku edellä olevista numeroista. Pliide.")
-#     return numerovalinta
-
-# while True:
-#     pelaajan_nimi = input("Mikä on nimenne?\nVastaus: ") # DEBUG - LAITA PÄÄLLE LOPULLISESSA VERSIOSSA
-#     if pelaajan_nimi == "":
-#         print ("Yritetäänpä uudelleen.")
-#     else:
-#         break
-
-# while True:
-#     try:
-#         pelaajan_ika = int(input("Mikä on ikänne?\nVastaus kokonaislukuna: ")) # DEBUG - LAITA PÄÄLLE LOPULLISESSA VERSIOSSA
-#         break
-#     except ValueError:
-#         print ("Kirjoittakaa kokonaisluku.")
-# if pelaajan_ika < 0:
-#     print ("\nHyvä läppä.")
-#     quit
-# if pelaajan_ika < 12:
-#     print ("\nOlette alaikäinen. Ette voi pelata.")
-#     quit
-
-# # pelaajan_nimi = ("Testeri") # DEBUG - LAITA POIS LOPULLISESSA VERSIOSSA
-# # pelaajan_ika = 20 # DEBUG - LAITA POIS LOPULLISESSA VERSIOSSA
-
-
 # -- Huoneet --
 
 huone_2_2 = Huone("Asunto", "auto", "auto", "auto", "auto", "asunnossanne", "Niin paljon huonekaluja, perheen muistoesineitä ja kodinkoneita... Mitään niistä ei voi juoda. Jatkakaa.")
@@ -78,6 +41,15 @@ lore_dump = Luettava("Ramin lappu 0", 0.2, "Lapussa lukee: 'Niin se sitten meni.
 tikkaat = Esine("Tikkaat", 10, "Uimataidottomat pääsevät näillä korkeuksiin.")
 malja = Luettava("Graalin malja", 1, "\n¨'-.    VOITITTE         ,-^-.__,,_,.-'-.___\n     `^-._+' .   `+_,--'\n      PELIN_,.--''\nOlette saaneet vettä janoonne. Juodessanne graalista mietitte, onko avaruutta enää edes olemassa.\nVoitte jatkaa pelaamista, jos jotain jäi hampaan väliin.", True)
 
+
+# Voiko huoneiden nimet muuttaa? Tää oli horror selvittää
+huone_2_4.lisaa_esine(rami_lappu_1)
+huone_3_4.lisaa_esine(rami_lappu_2)
+huone_3_4.lisaa_esine(irene_kirja)
+huone_u_1.lisaa_esine(lore_dump)
+huone_6_4.lisaa_esine(tikkaat)
+maali.lisaa_esine(malja)
+
 # -- Mekanismit (eivät muutu tallennustiedoston mukaan, joten lisätään täällä) --
 
 kasa = Este("Kasa huonekaluja", huone_3_3, "Siirsitte huonekalut pois etuoven tieltä. Kova urakka. Eivätpä estäneet tulvaa. Eivätkä janovuosia.", True, "auto", False, "auto", "auto")
@@ -92,7 +64,6 @@ pelaaja = Pelaaja("Tilapäinen", huone_2_2, 20)
 
 # -- UUSI PELI --
 
-@app.route("/peli_uusi/<pelaajan_nimi>/<pelaajan_ika>") # DEBUG - FLASK ON LOPULLISESSA VERSIOSSA ERIKSEEN?
 def peli_uusi(pelaajan_nimi, pelaajan_ika): # Uusi peli toimii, kuten pelin lataaminen yhtä poikkeusta lukuunottamatta
     if pelaajan_nimi == "peli_uusi" and int(pelaajan_ika) == 1000: # DEBUG - KOMMENTOI LOPULLISESSA VERSIOSSA - AINA, KUN PELIN ESINEISIIN TAI PELAAJAN TILAAN TEKEE MUUTOKSEN KOODISSA, TÄLLÄ "COMPILATAAN" PELI
         huone_2_4.lisaa_esine(rami_lappu_1)
@@ -124,12 +95,10 @@ def peli_uusi(pelaajan_nimi, pelaajan_ika): # Uusi peli toimii, kuten pelin lata
 
 # -- PELIN LATAAMINEN --
 
-@app.route("/tallennukset")
 def listaa_tallennukset():
     tallennukset = glob.glob("*.json")
     return tallennukset
 
-@app.route("/peli_lataa/<tallennus>")
 def peli_lataa(tallennus):
     with open (f"{tallennus}", "r") as tallennus:
         data_luettu = json.load(tallennus)
@@ -174,7 +143,6 @@ def peli_lataa(tallennus):
 
 # -- PELAAJAN OHJAAMINEN -- 
 
-@app.route("/pelaajan_vuoro/<numerovalinta>") # DEBUG - FLASK ON LOPULLISESSA VERSIOSSA ERIKSEEN?
 def pelaajan_vuoro(numerovalinta): # Jokainen pelaajan valinta kulkee tämän funktion kautta.
     tarinateksti = (f"Olette {pelaaja.sijainti.prepositio}.")
     valikko = [""]
@@ -315,15 +283,17 @@ def pelaajan_vuoro(numerovalinta): # Jokainen pelaajan valinta kulkee tämän fu
 # # -- Tallentaminen --
 
 def pelin_data_hae(pelaaja, tarinateksti, valikko):
+
     tallennus_data = {
         "nimi": pelaaja.nimi,
         "ikä": pelaaja.ika,
         "sijainti": f"Sijainti: {pelaaja.sijainti.nimi}",
         "tarinateksti": tarinateksti,
         "esineet_ja_mekanismit": pelaaja.serialisoi_esineet(),
-        "tavaraluettelo": pelaaja.tilavuus,
+        "tavaraluettelotila": pelaaja.tilavuus,
         "valikko": pelaaja.nykyinen_valikko,
-        "tieto2": valikko
+        "tieto2": valikko,
+        "tavaraluettelo": [esine.nimi for esine in pelaaja.esineet]
     }
 
     for huone in Huone.lista_huoneista:
@@ -340,6 +310,3 @@ def pelin_data_hae(pelaaja, tarinateksti, valikko):
 def tallenna_peli(pelaaja):
     with open (f"{pelaaja.nimi}.json", "w") as tallennus:
         json.dump(pelin_data_hae(pelaaja, "Peli on tallennettu", "1: Liiku\n2: Katso ympärille\n3: Käytä esine tavaraluettelossa\n4: Nouki esine ympäristöstä\n5: Vuorovaikuta mekanismin kanssa\n0: Tallenna peli"), tallennus)
-
-if __name__ == '__main__': # DEBUG - FLASK ON LOPULLISESSA VERSIOSSA ERIKSEEN?
-    app.run(host='127.0.0.1', port=3000, use_reloader=True) # DEBUG - FLASK ON LOPULLISESSA VERSIOSSA ERIKSEEN?
