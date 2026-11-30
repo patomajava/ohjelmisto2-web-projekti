@@ -323,8 +323,7 @@ def pelin_data_hae(pelaaja, tarinateksti, valikko):
         "esineet_ja_mekanismit": pelaaja.serialisoi_esineet(),
         "tavaraluettelo": pelaaja.tilavuus,
         "valikko": pelaaja.nykyinen_valikko,
-        "tieto2": valikko,
-        "tavaraluettelo": [{"nimi": esine.nimi, "tilavuus": esine.tilavuus}for esine in pelaaja.esineet],
+        "tieto2": valikko
     }
 
     for huone in Huone.lista_huoneista:
