@@ -292,7 +292,7 @@ def pelin_data_hae(pelaaja, tarinateksti, valikko):
         "esineet_ja_mekanismit": [esine.nimi for esine in pelaaja.sijainti.esineet] + [mekanismi.nimi for mekanismi in pelaaja.sijainti.mekanismit],
         "tavaraluettelotila": pelaaja.tilavuus,
         "valikko": pelaaja.nykyinen_valikko,
-        "tieto2": valikko,
+        "kontrollit": valikko,
         "tavaraluettelo": [esine.nimi for esine in pelaaja.esineet]
 
     }
