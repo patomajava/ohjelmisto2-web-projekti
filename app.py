@@ -1,5 +1,5 @@
 from flask import Flask, render_template, jsonify, request
-from peliprojekti.gamestate import getGameState, initializeGame
+from peliprojekti.gamestate import getGameState, initializeGame, getCurrentState
 
 app = Flask(__name__)
 
@@ -46,7 +46,7 @@ def pelin_tilanne():
 
 @app.route("/uusi_peli_lataus")
 def uusi_peli_lataus():
-    return jsonify(initializeGame())
+    return jsonify(getCurrentState())
 
 
 if __name__ == "__main__":

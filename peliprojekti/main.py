@@ -39,7 +39,7 @@ rami_lappu_2 = Luettava("Ramin lappu 2", 0.1, ("Tilapäinen")) # Teksti korvataa
 irene_kirja = Luettava("Sensaatiolehti", 0.6, "Selaatte lehteä: 'VESI TAPPAA MEIDÄT KAIKKI! * \nalan huipputieteilijät ovat ennustaneet, että vuoteen 2600 mennessä ihmiskunta saa kärsiä historian rankimman hyökyaallon. Katukaa syntejänne ja tilatkaa SENSAATIOLEHTI PLUS, ja me ehkä selviämme!!!       \n* Astrologian'")
 lore_dump = Luettava("Ramin lappu 0", 0.2, "Lapussa lukee: 'Niin se sitten meni. Hyökyaalto saapui, ja nousi nousemistaan. Jos satelliitit toimisivat enää, näkymä olisi aaaika kiinnostava. Itse olen ainakin samaa mieltä niiden astrologien kanssa, että nyt, kun *vettä* on hirveän *paljon* ja *ilmaa* niin *vähän*, voitaisiin vaihtaa niiden nimet. Nyt me hengitämme vettä ja juomme ilmaa. Onneksi kävin sillä kesäleirillä. Opinpa sukeltamaan!'")
 tikkaat = Esine("Tikkaat", 10, "Uimataidottomat pääsevät näillä korkeuksiin.")
-malja = Luettava("Graalin malja", 1, "\n¨'-.    VOITITTE         ,-^-.__,,_,.-'-.___\n     `^-._+' .   `+_,--'\n      PELIN_,.--''\nOlette saaneet vettä janoonne. Juodessanne graalista mietitte, onko avaruutta enää edes olemassa.\nVoitte jatkaa pelaamista, jos jotain jäi hampaan väliin.", True)
+malja = Luettava("Graalin malja", 1, "\nVOITITTE PELIN! Olette saaneet vettä janoonne. Juodessanne graalista mietitte, onko avaruutta enää edes olemassa.\nVoitte jatkaa pelaamista, jos jotain jäi hampaan väliin.", True)
 
 
 # Voiko huoneiden nimet muuttaa? Tää oli horror selvittää
@@ -60,7 +60,12 @@ global kaivinkone
 kaivinkone = Kaivinkone("Kaivinkone", huone_6_4)
 huone_6_4.lisaa_mekanismi(kaivinkone)
 
+alkutila_huoneet = {huone.id: (list(huone.esineet), huone.serialisoi_esteet()) for huone in Huone.lista_huoneista}
+alkutila_mekanismit = {mekanismi.id: (mekanismi.vaihe, mekanismi.kaytettava) for mekanismi in Mekanismi.lista_mekanismeista}
+
 pelaaja = Pelaaja("Tilapäinen", huone_2_2, 20)
+
+esinevalinta = 0
 
 # -- UUSI PELI --
 
@@ -77,6 +82,13 @@ def peli_uusi(pelaajan_nimi, pelaajan_ika): # Uusi peli toimii, kuten pelin lata
     pelaaja.tilavuus = 0
     pelaaja.nykyinen_valikko = "pelaajavalikko"
 
+    for huone in Huone.lista_huoneista:
+        huone.esineet = list(alkutila_huoneet[huone.id][0])
+        huone.pohjoinen_estetty, huone.ita_estetty, huone.etela_estetty, huone.lansi_estetty = alkutila_huoneet[huone.id][1]
+
+    for mekanismi in Mekanismi.lista_mekanismeista:
+        mekanismi.vaihe, mekanismi.kaytettava = alkutila_mekanismit[mekanismi.id]
+
     tallenna_peli(pelaaja)
 
     # else:
@@ -86,8 +98,8 @@ def peli_uusi(pelaajan_nimi, pelaajan_ika): # Uusi peli toimii, kuten pelin lata
 
     rami_lappu_1.teksti = (f"Lapussa lukee: '{pelaaja.nimi}, minun lähdettyäni olet ainoa sielu koko kylässä.\nEn ole dorka; tiedän, että huomasit, kuinka varastin pressan huvilasta juomavettä kaikki nämä vuodet. Aion jättää tämän tiedon sinulle, hyvä ystäväni. Eksäni talossa on lisää tietoa. Ainoa nainen koko rakennuksessa.'")
     rami_lappu_2.teksti = (f"Lapussa lukee: '{pelaaja.nimi}, pressan huvilaan on kolme reittiä. Ikkuna, seinästä läpi tai piilotettu, maanalainen tunneli. Aukinainen ikkuna on rakennuksen eteläisessä seinässä, heikko muuraus pohjoisessa ja tunneli on kadun lähellä piilossa.'")
-      
-    return pelin_data_hae(pelaaja, "Nukuitte niin huonosti...", "1. Liiku\n2. Katso ympärille\n3. Käytä esine tavaraluettelossa\n4. Nouki esine ympäristöstä\n5. Vuorovaikuta mekanismin kanssa\n0. Tallenna peli" )
+    
+    return pelin_data_hae(pelaaja, "Nukuitte niin huonosti...", ["Liiku", "Katso ympärille", "Käytä esine tavaraluettelossa", "Nouki esine ympäristöstä", "Vuorovaikuta mekanismin kanssa"])
 
 
 # -- PELIN LATAAMINEN --
@@ -136,17 +148,19 @@ def peli_lataa(tallennus):
     rami_lappu_1.teksti = (f"Lapussa lukee: '{pelaaja.nimi}, minun lähdettyäni olet ainoa sielu koko kylässä.\nEn ole dorka; tiedän, että huomasit, kuinka varastin pressan huvilasta juomavettä kaikki nämä vuodet. Aion jättää tämän tiedon sinulle, hyvä ystäväni. Eksäni talossa on lisää tietoa. Ainoa nainen koko rakennuksessa.'")
     rami_lappu_2.teksti = (f"Lapussa lukee: '{pelaaja.nimi}, pressan huvilaan on kolme reittiä. Ikkuna, seinästä läpi tai piilotettu, maanalainen tunneli. Aukinainen ikkuna on rakennuksen eteläisessä seinässä, heikko muuraus pohjoisessa ja tunneli on kadun lähellä piilossa.'")
 
-    return pelin_data_hae(pelaaja, "Tervetuloa takaisin", "1. Liiku\n2. Katso ympärille\n3. Käytä esine tavaraluettelossa\n4. Nouki esine ympäristöstä\n5. Vuorovaikuta mekanismin kanssa\n0. Tallenna peli")
+    return pelin_data_hae(pelaaja, "Tervetuloa takaisin", ["Liiku", "Katso ympärille", "Käytä esine tavaraluettelossa", "Nouki esine ympäristöstä", "Vuorovaikuta mekanismin kanssa"])
 
 # -- PELAAJAN OHJAAMINEN -- 
 
 def pelaajan_vuoro(numerovalinta): # Jokainen pelaajan valinta kulkee tämän funktion kautta.
+    global esinevalinta
+    paavalikko = ["Liiku", "Katso ympärille", "Käytä esine tavaraluettelossa", "Nouki esine ympäristöstä", "Vuorovaikuta mekanismin kanssa"]
+    kaivinkonevalikko = ["Kahva vasemmalla", "Kahva edessänne", "Kahva etuoikealla", "Kahva keskioikealla", "Kahva oikealla", "Poljin vasemmalla", "Poljin keskellä", "Poljin oikealla", "Avaimet", "Nappi vieressänne"]
     tarinateksti = (f"Olette {pelaaja.sijainti.prepositio}.")
-    valikko = [""]
+    valikko = paavalikko
     numerovalinta = int(numerovalinta)
 
     if pelaaja.nykyinen_valikko == "pelaajavalikko":
-        valikko = ["Liiku", "Katso ympärille", "Käytä esine tavaraluettelossa", "Nouki esine ympäristöstä", "Vuorovaikuta mekanismin kanssa"]
         if numerovalinta == 1: # Liiku
             pelaaja.nykyinen_valikko = "liikkuminen"
             tarinateksti = "Mihin suuntaan haluatte liikkua?"
@@ -156,70 +170,77 @@ def pelaajan_vuoro(numerovalinta): # Jokainen pelaajan valinta kulkee tämän fu
             tarinateksti = pelaaja.katso_ymparille()
 
         elif numerovalinta == 3: # Käytä esine tavaraluettelossa
-            pelaaja.nykyinen_valikko = "valitse esine"
-            tarinateksti = "Valitkaa esinettä vastaava numero."
-            valikko = [pelaaja.luettele_esineet()]
+            if len(pelaaja.esineet) == 0:
+                tarinateksti = "Tavaraluettelonne on tyhjä."
+            else:
+                pelaaja.nykyinen_valikko = "valitse esine"
+                tarinateksti = "Valitkaa esinettä vastaava numero."
+                valikko = pelaaja.luettele_esineet()
 
         elif numerovalinta == 4: # Nouki esine ympäristöstä
-            pelaaja.nykyinen_valikko = "nouki esine"
-            tarinateksti = "Valitkaa esinettä vastaava numero."
-            valikko = [pelaaja.sijainti.luettele_esineet()]
+            if len(pelaaja.sijainti.esineet) == 0:
+                tarinateksti = "Täällä ei ole noukittavia esineitä."
+            else:
+                pelaaja.nykyinen_valikko = "nouki esine"
+                tarinateksti = "Valitkaa esinettä vastaava numero."
+                valikko = pelaaja.sijainti.luettele_esineet()
 
         elif numerovalinta == 5: # Vuorovaikuta mekanismin kanssa
-            pelaaja.nykyinen_valikko = "vuorovaikuta mekanismin kanssa"
-            tarinateksti = "Valitkaa mekanismia vastaava numero."
-            valikko = [pelaaja.sijainti.luettele_mekanismit()]
+            if len(pelaaja.sijainti.mekanismit) == 0:
+                tarinateksti = "Täällä ei ole mekanismeja."
+            else:
+                pelaaja.nykyinen_valikko = "vuorovaikuta mekanismin kanssa"
+                tarinateksti = "Valitkaa mekanismia vastaava numero."
+                valikko = pelaaja.sijainti.luettele_mekanismit()
 
         elif numerovalinta == 0:
             tallenna_peli(pelaaja)
+            tarinateksti = "Peli on tallennettu."
 
         else:
-            print("Invalidi valinta")
+            tarinateksti = "Invalidi valinta."
 
     # -- LIIKKUMISVALIKKO (1) --
 
     elif pelaaja.nykyinen_valikko == "liikkuminen":
+        viesti = ""
         if numerovalinta == 1: # Pohjoinen
-            pelaaja.liiku("P")
+            viesti = pelaaja.liiku("P")
         elif numerovalinta == 2: # Itä
-            pelaaja.liiku("I")
+            viesti = pelaaja.liiku("I")
         elif numerovalinta == 3: # Etelä
-            pelaaja.liiku("E")
+            viesti = pelaaja.liiku("E")
         elif numerovalinta == 4: # Länsi
-            pelaaja.liiku("L")
+            viesti = pelaaja.liiku("L")
         elif numerovalinta == 0:
             tallenna_peli(pelaaja)
         else:
-            print("Invalidi valinta")
-        tarinateksti = (f"Olette {pelaaja.sijainti.prepositio}.")
-        valikko = ["Liiku", "Katso ympärille", "Käytä esine tavaraluettelossa", "Nouki esine ympäristöstä", "Vuorovaikuta mekanismin kanssa"]
-
+            viesti = "Invalidi valinta."
+        tarinateksti = (f"{viesti}\n" if viesti else "") + (f"Olette {pelaaja.sijainti.prepositio}.")
         pelaaja.nykyinen_valikko = "pelaajavalikko"
 
     # -- KAIVINKONEEN VALIKKO --
 
     elif pelaaja.nykyinen_valikko == "kaivinkone":
         tarinateksti = kaivinkone.toiminto(pelaaja, numerovalinta)
-        valikko = ["Kahva vasemmalla", "Kahva edessänne", "Kahva etuoikealla", "Kahva keskioikealla", "Kahva oikealla", "Poljin vasemmalla", "Poljin keskellä", "Poljin oikealla", "Avaimet", "Nappi vieressänne"]
+        if pelaaja.nykyinen_valikko == "kaivinkone":
+            valikko = kaivinkonevalikko
 
     # -- TAVARALUETTELOVALIKKO (3) --
 
     elif pelaaja.nykyinen_valikko == "valitse esine":
-        try:
-            if numerovalinta == 0:
-                tallenna_peli(pelaaja)
-            else:
-                global esinevalinta
-                esinevalinta = numerovalinta
-                pelaaja.nykyinen_valikko = "käytä/pudota esine"
-        except ValueError:
-                print ("Kirjoittakaa esineen numero ylhäällä olevan listan perusteella.")
-                pelaaja.nykyinen_valikko = "pelaajavalikko"
-        except IndexError:
-                print ("Numero ei ole listalla.")
-                pelaaja.nykyinen_valikko = "pelaajavalikko"
-        tarinateksti = "Haluatteko käyttää vai pudottaa esineen?"
-        valikko = ["Käytä", "Pudota"]
+        if numerovalinta == 0:
+            tallenna_peli(pelaaja)
+            tarinateksti = "Peli on tallennettu."
+            pelaaja.nykyinen_valikko = "pelaajavalikko"
+        elif 1 <= numerovalinta <= len(pelaaja.esineet):
+            esinevalinta = numerovalinta
+            pelaaja.nykyinen_valikko = "käytä/pudota esine"
+            tarinateksti = "Haluatteko käyttää vai pudottaa esineen?"
+            valikko = ["Käytä", "Pudota"]
+        else:
+            tarinateksti = "Numero ei ole listalla."
+            pelaaja.nykyinen_valikko = "pelaajavalikko"
 
     # -- TAVARALUETTELON KÄYTÄ TAI PUDOTA -VALIKKO (3) --
 
@@ -230,49 +251,38 @@ def pelaajan_vuoro(numerovalinta): # Jokainen pelaajan valinta kulkee tämän fu
             tarinateksti = pelaaja.pudota_esine(esinevalinta)
         elif numerovalinta == 0:
             tallenna_peli(pelaaja)
+            tarinateksti = "Peli on tallennettu."
         else:
-            print("Invalidi valinta")
-            tarinateksti = (f"Olette {pelaaja.sijainti.prepositio}.")
-        valikko = ["Liiku", "Katso ympärille", "Käytä esine tavaraluettelossa", "Nouki esine ympäristöstä", "Vuorovaikuta mekanismin kanssa"]
+            tarinateksti = "Invalidi valinta."
         pelaaja.nykyinen_valikko = "pelaajavalikko"
 
     # -- ESINEEN NOUKKIMISVALIKKO (4) --
 
     elif pelaaja.nykyinen_valikko == "nouki esine":
-        try:
-            if numerovalinta == 0:
-                tallenna_peli(pelaaja)
-            else:
-                numerovalinta -= 1
-                if numerovalinta < len(pelaaja.sijainti.esineet):
-                    hyvaksynta, tarinateksti = pelaaja.lisaa_esine(pelaaja.sijainti.esineet[numerovalinta])
-                    if hyvaksynta == True: # Eli jos lisaa_esine -metodi hyväksyy tämän.
-                        pelaaja.sijainti.esineet.pop(numerovalinta)
-        except ValueError:
-            print ("Kirjoittakaa esineen numero ylhäällä olevan listan perusteella.")
-        except IndexError:
-            print ("Numero ei ole listalla.")
-        tarinateksti = (f"Olette {pelaaja.sijainti.prepositio}.")
-        valikko = ["Liiku", "Katso ympärille", "Käytä esine tavaraluettelossa", "Nouki esine ympäristöstä", "Vuorovaikuta mekanismin kanssa"]
         pelaaja.nykyinen_valikko = "pelaajavalikko"
+        if numerovalinta == 0:
+            tallenna_peli(pelaaja)
+            tarinateksti = "Peli on tallennettu."
+        elif 1 <= numerovalinta <= len(pelaaja.sijainti.esineet):
+            hyvaksynta, tarinateksti = pelaaja.lisaa_esine(pelaaja.sijainti.esineet[numerovalinta - 1])
+            if hyvaksynta == True: # Eli jos lisaa_esine -metodi hyväksyy tämän.
+                pelaaja.sijainti.esineet.pop(numerovalinta - 1)
+        else:
+            tarinateksti = "Numero ei ole listalla."
 
     # -- MEKANISMIVALIKKO (5) --
     
     elif pelaaja.nykyinen_valikko == "vuorovaikuta mekanismin kanssa":
         pelaaja.nykyinen_valikko = "pelaajavalikko" # Tämä on alussa, jotta kaivinkone voisi ylikirjoittaa nykyisen valikon.
-        try:
-            if numerovalinta == 0:
-                tallenna_peli(pelaaja)
-            else:
-                numerovalinta -= 1
-                if numerovalinta < len(pelaaja.sijainti.mekanismit):
-                    tarinateksti = pelaaja.sijainti.mekanismit[numerovalinta].kayta_mekanismi(pelaaja)
-        except ValueError:
-            print ("Kirjoittakaa mekanismin numero yllä olevan listan perusteella.")
-        except IndexError:
-            print ("Numero ei ole listalla.")
-        tarinateksti = (f"Olette {pelaaja.sijainti.prepositio}.")
-        valikko = ["Liiku", "Katso ympärille", "Käytä esine tavaraluettelossa","Nouki esine ympäristöstä", "Vuorovaikuta mekanismin kanssa"]
+        if numerovalinta == 0:
+            tallenna_peli(pelaaja)
+            tarinateksti = "Peli on tallennettu."
+        elif 1 <= numerovalinta <= len(pelaaja.sijainti.mekanismit):
+            tarinateksti = pelaaja.sijainti.mekanismit[numerovalinta - 1].kayta_mekanismi(pelaaja)
+        else:
+            tarinateksti = "Numero ei ole listalla."
+        if pelaaja.nykyinen_valikko == "kaivinkone":
+            valikko = kaivinkonevalikko
 
     return pelin_data_hae(pelaaja, tarinateksti, valikko)
 # --------------------------
@@ -284,6 +294,10 @@ def pelin_data_hae(pelaaja, tarinateksti, valikko):
     tallennus_data = {
         "nimi": pelaaja.nimi,
         "ikä": pelaaja.ika,
+        "pelaajan nimi": pelaaja.nimi,
+        "pelaajan ikä": pelaaja.ika,
+        "pelaajan sijainti": pelaaja.sijainti.id,
+        "pelaajan esineet": pelaaja.serialisoi_esineet(),
         "sijainti": f"Sijainti: {pelaaja.sijainti.nimi}",
         "tarinateksti": tarinateksti,
         "esineet_ja_mekanismit": [esine.nimi for esine in pelaaja.sijainti.esineet] + [mekanismi.nimi for mekanismi in pelaaja.sijainti.mekanismit],
@@ -307,4 +321,4 @@ def pelin_data_hae(pelaaja, tarinateksti, valikko):
 
 def tallenna_peli(pelaaja):
     with open (f"{pelaaja.nimi}.json", "w") as tallennus:
-        json.dump(pelin_data_hae(pelaaja, "Peli on tallennettu", "1: Liiku\n2: Katso ympärille\n3: Käytä esine tavaraluettelossa\n4: Nouki esine ympäristöstä\n5: Vuorovaikuta mekanismin kanssa\n0: Tallenna peli"), tallennus)
+        json.dump(pelin_data_hae(pelaaja, "Peli on tallennettu", ["Liiku", "Katso ympärille", "Käytä esine tavaraluettelossa", "Nouki esine ympäristöstä", "Vuorovaikuta mekanismin kanssa"]), tallennus)

@@ -1,10 +1,18 @@
-from peliprojekti.main import peli_uusi, pelaajan_vuoro
+from peliprojekti.main import peli_uusi, pelaajan_vuoro, pelaaja, pelin_data_hae
+
+pelin_tila = None
 
 def initializeGame(nimi, ika):
-    return peli_uusi(nimi, ika)
+    global pelin_tila
+    pelin_tila = peli_uusi(nimi, ika)
+    return pelin_tila
 
 def getGameState(valinta):
-    pelin_tiedot = pelaajan_vuoro(valinta)
+    global pelin_tila
+    pelin_tila = pelaajan_vuoro(valinta)
+    return pelin_tila
 
-    tiedot = None
-    return pelin_tiedot
+def getCurrentState():
+    if pelin_tila is None:
+        return pelin_data_hae(pelaaja, "Nukuitte niin huonosti...", ["Liiku", "Katso ympärille", "Käytä esine tavaraluettelossa", "Nouki esine ympäristöstä", "Vuorovaikuta mekanismin kanssa"])
+    return pelin_tila
