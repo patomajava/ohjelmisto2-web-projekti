@@ -1,8 +1,8 @@
 import json
-from esineet import Esine, Luettava
-from huoneet import Huone, Tyhja
-from mekanismit import Mekanismi, Este, Kaivinkone
-from pelaaja import Pelaaja
+from peliprojekti.esineet import Esine, Luettava
+from peliprojekti.huoneet import Huone, Tyhja
+from peliprojekti.mekanismit import Mekanismi, Este, Kaivinkone
+from peliprojekti.pelaaja import Pelaaja
 import glob
 
 from flask import Flask, request # DEBUG - FLASK ON LOPULLISESSA VERSIOSSA ERIKSEEN?

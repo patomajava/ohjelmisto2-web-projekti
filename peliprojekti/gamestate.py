@@ -1,25 +1,10 @@
-def getGameState(valinta):
+from peliprojekti.main import peli_uusi, pelaajan_vuoro
 
-    if valinta == 1:
-        pass
-    elif valinta == 2:
-        pass
-    elif valinta == 3:
-        pass
-    elif valinta == 4:
-        pass
-    elif valinta == 5:
-        pass
-    elif valinta == 6:
-        pass
-    elif valinta == 7:
-        pass
-    elif valinta == 8:
-        pass
-    elif valinta == 9:
-        pass
-    elif valinta == 10:
-        pass
+def initializeGame():
+    return peli_uusi()
+
+def getGameState(valinta):
+    return pelaajan_vuoro(valinta)
 
     tiedot = {
         "nykyinen_huone": "Huone1",
@@ -43,5 +28,3 @@ def getGameState(valinta):
         # "esineet_ja_mekanismit": esineet_ja_mekanismit
         # "tavaraluettelo": tavaraluettelo
     }
-
-    return tiedot
