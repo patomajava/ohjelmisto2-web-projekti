@@ -16,16 +16,39 @@ valintanapit?.forEach(nappi => {
     });
 });
 
-// Flask serveriltä pelitilanteen fetchaus
-async function paivitaPeli(valinta) {
-
+// Uuden pelin alustus ja ensimmäisen pelitilanteen fetchaus
+async function uusiPeli() {
+    
     try {
-        const response = await fetch(`http://127.0.0.1:3000/pelin_tilanne?valinta=${valinta}`);
+        const response = await fetch(`uusi_peli`)
         if (!response.ok) {
             throw new Error("HTTP-virhe. Koodi: " + response.status);
         }
         const data = await response.json();
-        console.log("received gamestate:", data)
+
+        nykyinen_huone(data);
+        tarinatekstit(data);
+        kontrollit(data);
+        tavaraluettelo(data);
+        esineet_ja_mekanismit(data);
+
+        return //data;
+        
+    }
+    catch (error) {
+        console.log("Virhe datan haussa: ", error)
+    }
+}
+
+// Flask serveriltä pelitilanteen fetchaus
+async function paivitaPeli(valinta) {
+
+    try {
+        const response = await fetch(`pelin_tilanne?valinta=${valinta}`);
+        if (!response.ok) {
+            throw new Error("HTTP-virhe. Koodi: " + response.status);
+        }
+        const data = await response.json();
 
         nykyinen_huone(data);
         tarinatekstit(data);
@@ -36,7 +59,7 @@ async function paivitaPeli(valinta) {
         return //data;
     }
     catch (error) {
-        console.log("Virhe datan haussa:", error)
+        console.log("Virhe datan haussa: ", error)
     };
 }
 
