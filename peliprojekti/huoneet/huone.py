@@ -60,19 +60,19 @@ class Huone():
         return
 
     def luettele_esineet(self):
-        tarinateksti = ""
+        tarinateksti = []
         numero = 0
         for esine in self.esineet:
             numero += 1
-            tarinateksti += (f"\n{esine.nimi}")
+            tarinateksti.append(f"\n{esine.nimi}")
         return tarinateksti
 
     def luettele_mekanismit(self):
-        tarinateksti = ""
+        tarinateksti = []
         numero = 0
         for mekanismi in self.mekanismit:
             numero += 1
-            tarinateksti += (f"\n{mekanismi.nimi}")
+            tarinateksti.append(f"\n{mekanismi.nimi}")
         return tarinateksti
 
     def serialisoi_esineet(self): # Tallennetaan esineiden ID:t.

@@ -158,17 +158,17 @@ def pelaajan_vuoro(numerovalinta): # Jokainen pelaajan valinta kulkee tämän fu
         elif numerovalinta == 3: # Käytä esine tavaraluettelossa
             pelaaja.nykyinen_valikko = "valitse esine"
             tarinateksti = "Valitkaa esinettä vastaava numero."
-            valikko = [pelaaja.luettele_esineet()]
+            valikko = pelaaja.luettele_esineet()
 
         elif numerovalinta == 4: # Nouki esine ympäristöstä
             pelaaja.nykyinen_valikko = "nouki esine"
             tarinateksti = "Valitkaa esinettä vastaava numero."
-            valikko = [pelaaja.sijainti.luettele_esineet()]
+            valikko = pelaaja.sijainti.luettele_esineet()
 
         elif numerovalinta == 5: # Vuorovaikuta mekanismin kanssa
             pelaaja.nykyinen_valikko = "vuorovaikuta mekanismin kanssa"
             tarinateksti = "Valitkaa mekanismia vastaava numero."
-            valikko = [pelaaja.sijainti.luettele_mekanismit()]
+            valikko = pelaaja.sijainti.luettele_mekanismit()
 
         elif numerovalinta == 0:
             tallenna_peli(pelaaja)
