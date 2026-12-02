@@ -115,3 +115,7 @@ function esineet_ja_mekanismit(data) {
     }
     return
 }
+
+if (document.getElementById("nykyinen_huone")) {
+    uusiPeli();
+}
