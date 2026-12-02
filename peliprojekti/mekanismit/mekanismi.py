@@ -136,6 +136,7 @@ class Kaivinkone(Este):
                         tarinateksti += ("\nTällä kertaa koura leikkaa suoraan seinän läpi. Tunnette hytissä tärähdyksiä vielä useita sekunteja osuman jälkeen. Seinä on murskattu.")
                         self.seina_hp = 0
                         self.vaikutusalue.etela_estetty = False
+                        self.vaikutusalue.etelassa.pohjoinen_estetty = False
                         pelaaja.nykyinen_valikko = "pelaajavalikko"
                         return tarinateksti
                 elif self.suunta == "etelään" and self.etaisyys < 2:
@@ -194,6 +195,7 @@ class Kaivinkone(Este):
                         tarinateksti = ("Kaivuri ajaa suoraan seinästä läpi! Ette näe kaaosta, mutta kuulette sen ja tunnette tärinän luuytimissänne. Tämä oli tässä.")
                         self.seina_hp = 0
                         self.vaikutusalue.etela_estetty = False
+                        self.vaikutusalue.etelassa.pohjoinen_estetty = False
                         pelaaja.nykyinen_valikko = "pelaajavalikko"
                     tarinateksti = ("Kaivuri liikkuu taaksepäin.")
                     self.etaisyys -= 1
@@ -220,6 +222,7 @@ class Kaivinkone(Este):
                         tarinateksti = ("KAIVURI AJAA SUORAAN SEINÄSTÄ LÄPI! Tuulilasista lentää tiiliä ja laastia, mutta mikään ei osu teihin! Tämä oli tässä.")
                         self.seina_hp = 0
                         self.vaikutusalue.etela_estetty = False
+                        self.vaikutusalue.etelassa.pohjoinen_estetty = False
                         pelaaja.nykyinen_valikko = "pelaajavalikko"
                         return tarinateksti
                     tarinateksti = ("Kaivuri liikkuu eteenpäin.")
