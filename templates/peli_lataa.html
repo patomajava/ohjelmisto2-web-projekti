@@ -28,15 +28,20 @@
             <h2>Valitse tallennus</h2>
             <p class="lomake-kuvaus">Valitse tallennettu peli jatkaaksesi siitä, mihin jäit.</p>
 
-            <form action="#" class="lomake" method="POST">
+            <form action="{{ url_for('peli_lataa') }}" class="lomake" method="POST">
                 <div class="kentta">
                     <select id="tallennus" name="tallennus" required>
                         <option value="" selected disabled>Valitse tallennus</option>
+                        {% for tallennus in tallennukset %}
+                            <option value="{{ tallennus }}">
+                                {{ tallennus.replace('.json', '') }}
+                            </option>
+                        {% endfor %}
                     </select>
                 </div>
                 <div class="nappirivi">
                     <input class="nappi nappi-paa" type="submit" value="Lataa peli">
-                    <button id="poistu" class="nappi">Palaa päävalikkoon</button>
+                    <button id="poistu" class="nappi" type="button">Palaa päävalikkoon</button>
                 </div>
             </form>
         </section>

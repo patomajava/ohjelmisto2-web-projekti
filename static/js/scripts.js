@@ -8,12 +8,16 @@ const valintanapit = document.querySelectorAll(".pelinappi");
 
 nappi_uusi?.addEventListener("click", () => {window.location.href = "/peli_uusi"});
 nappi_lataa?.addEventListener("click", () => {window.location.href = "/peli_lataa"});
-nappi_poistu?.addEventListener("click", () => {window.location.href = "/"});
 
 valintanapit?.forEach(nappi => {
     nappi.addEventListener("click", (event) => {
         paivitaPeli(event.currentTarget.dataset.valinta);
     });
+});
+
+nappi_poistu?.addEventListener("click", async () => {
+    await paivitaPeli(0); 
+    window.location.href = "/";
 });
 
 // Uuden pelin alustus ja ensimmäisen pelitilanteen fetchaus

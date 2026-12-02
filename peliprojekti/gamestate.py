@@ -1,4 +1,4 @@
-from peliprojekti.main import peli_uusi, pelaajan_vuoro, pelaaja, pelin_data_hae
+from peliprojekti.main import peli_uusi, pelaajan_vuoro, pelaaja, pelin_data_hae, peli_lataa, listaa_tallennukset
 
 pelin_tila = None
 
@@ -15,4 +15,9 @@ def getGameState(valinta):
 def getCurrentState():
     if pelin_tila is None:
         return pelin_data_hae(pelaaja, "Nukuitte niin huonosti...", ["Liiku", "Katso ympärille", "Käytä esine tavaraluettelossa", "Nouki esine ympäristöstä", "Vuorovaikuta mekanismin kanssa"])
+    return pelin_tila
+
+def loadGame(tallennus):
+    global pelin_tila
+    pelin_tila = peli_lataa(tallennus)
     return pelin_tila

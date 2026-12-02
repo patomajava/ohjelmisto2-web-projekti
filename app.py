@@ -1,5 +1,5 @@
 from flask import Flask, render_template, jsonify, request
-from peliprojekti.gamestate import getGameState, initializeGame, getCurrentState
+from peliprojekti.gamestate import getGameState, initializeGame, getCurrentState, listaa_tallennukset, loadGame
 
 app = Flask(__name__)
 
@@ -24,12 +24,18 @@ def peli_uusi():
 def peli_lataa():
 
     if request.method == "POST":
+        tallennus = request.form.get("tallennus")
 
-        tallennus = "valittu tallennus?"
+        loadGame(tallennus)
 
-        return render_template("/peli.html", tallennus=tallennus)
+        return render_template("peli.html")
 
-    return render_template("peli_lataa.html")
+    tallennukset = listaa_tallennukset()
+
+    return render_template(
+        "peli_lataa.html",
+        tallennukset=tallennukset
+    )
 
 @app.route("/peli")
 def peli():
