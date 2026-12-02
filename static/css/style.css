@@ -86,6 +86,7 @@ p {
     font-family: var(--fontti-tarina);
     font-size: 18px;
     line-height: 1.6;
+    white-space: pre-line;
 }
 
 .nappirivi {
