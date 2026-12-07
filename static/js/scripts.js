@@ -16,7 +16,9 @@ valintanapit?.forEach(nappi => {
 });
 
 nappi_poistu?.addEventListener("click", async () => {
-    await paivitaPeli(0); 
+    if (document.getElementById("nykyinen_huone")) {
+        await paivitaPeli(0);
+    }
     window.location.href = "/";
 });
 
