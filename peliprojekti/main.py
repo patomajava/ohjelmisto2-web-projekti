@@ -41,8 +41,7 @@ lore_dump = Luettava("Ramin lappu 0", 0.2, "Lapussa lukee: 'Niin se sitten meni.
 tikkaat = Esine("Tikkaat", 10, "Uimataidottomat pääsevät näillä korkeuksiin.")
 malja = Luettava("Graalin malja", 1, "\nVOITITTE PELIN! Olette saaneet vettä janoonne. Juodessanne graalista mietitte, onko avaruutta enää edes olemassa.\nVoitte jatkaa pelaamista, jos jotain jäi hampaan väliin.", True)
 
-
-# Voiko huoneiden nimet muuttaa? Tää oli horror selvittää
+# -- Lisätään esineet huoneisiin --
 huone_2_4.lisaa_esine(rami_lappu_1)
 huone_3_4.lisaa_esine(rami_lappu_2)
 huone_3_4.lisaa_esine(irene_kirja)
@@ -90,11 +89,6 @@ def peli_uusi(pelaajan_nimi, pelaajan_ika): # Uusi peli toimii, kuten pelin lata
         mekanismi.vaihe, mekanismi.kaytettava = alkutila_mekanismit[mekanismi.id]
 
     tallenna_peli(pelaaja)
-
-    # else:
-    #     pelin_data = peli_lataa("peli_uusi.json")
-    #     pelaaja.nimi = pelaajan_nimi
-    #     pelaaja.ika = pelaajan_ika
 
     rami_lappu_1.teksti = (f"Lapussa lukee: '{pelaaja.nimi}, minun lähdettyäni olet ainoa sielu koko kylässä.\nEn ole dorka; tiedän, että huomasit, kuinka varastin pressan huvilasta juomavettä kaikki nämä vuodet. Aion jättää tämän tiedon sinulle, hyvä ystäväni. Eksäni talossa on lisää tietoa. Ainoa nainen koko rakennuksessa.'")
     rami_lappu_2.teksti = (f"Lapussa lukee: '{pelaaja.nimi}, pressan huvilaan on kolme reittiä. Ikkuna, seinästä läpi tai piilotettu, maanalainen tunneli. Aukinainen ikkuna on rakennuksen eteläisessä seinässä, heikko muuraus pohjoisessa ja tunneli on kadun lähellä piilossa.'")
@@ -144,7 +138,6 @@ def peli_lataa(tallennus):
                 pelaaja.lisaa_esine(esine)
 
     # Päivitetään vielä Ramin laput sisältämään pelaajan nimi.
-
     rami_lappu_1.teksti = (f"Lapussa lukee: '{pelaaja.nimi}, minun lähdettyäni olet ainoa sielu koko kylässä.\nEn ole dorka; tiedän, että huomasit, kuinka varastin pressan huvilasta juomavettä kaikki nämä vuodet. Aion jättää tämän tiedon sinulle, hyvä ystäväni. Eksäni talossa on lisää tietoa. Ainoa nainen koko rakennuksessa.'")
     rami_lappu_2.teksti = (f"Lapussa lukee: '{pelaaja.nimi}, pressan huvilaan on kolme reittiä. Ikkuna, seinästä läpi tai piilotettu, maanalainen tunneli. Aukinainen ikkuna on rakennuksen eteläisessä seinässä, heikko muuraus pohjoisessa ja tunneli on kadun lähellä piilossa.'")
 
@@ -223,6 +216,8 @@ def pelaajan_vuoro(numerovalinta): # Jokainen pelaajan valinta kulkee tämän fu
 
     elif pelaaja.nykyinen_valikko == "kaivinkone":
         tarinateksti = kaivinkone.toiminto(pelaaja, numerovalinta)
+        if numerovalinta == 0:
+            tallenna_peli(pelaaja)
         if pelaaja.nykyinen_valikko == "kaivinkone":
             valikko = kaivinkonevalikko
 
@@ -304,7 +299,8 @@ def pelin_data_hae(pelaaja, tarinateksti, valikko):
         "tavaraluettelotila": pelaaja.tilavuus,
         "valikko": pelaaja.nykyinen_valikko,
         "kontrollit": valikko,
-        "tavaraluettelo": [esine.nimi for esine in pelaaja.esineet]
+        "tavaraluettelo": [esine.nimi for esine in pelaaja.esineet],
+        "voitto": malja in pelaaja.esineet
 
     }
 
