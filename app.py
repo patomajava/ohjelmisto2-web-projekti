@@ -1,4 +1,4 @@
-from flask import Flask, render_template, jsonify, request
+from flask import Flask, render_template, jsonify, request, redirect, url_for
 from peliprojekti.gamestate import getGameState, initializeGame, getCurrentState, listaa_tallennukset, loadGame
 
 app = Flask(__name__)
@@ -12,11 +12,15 @@ def peli_uusi():
 
     if request.method == "POST":
 
-        nimi = request.form.get("pelaajan_nimi")
-        ika = request.form.get("pelaajan_ika")
+        nimi = (request.form.get("pelaajan_nimi") or "").strip()
+        ika = (request.form.get("pelaajan_ika") or "").strip()
+
+        if not nimi or not ika:
+            return render_template("peli_uusi.html")
+
         initializeGame(nimi, ika)
 
-        return render_template("/peli.html", nimi=nimi, ika=ika)
+        return redirect(url_for("peli"))
 
     return render_template("peli_uusi.html")
 
@@ -26,16 +30,14 @@ def peli_lataa():
     if request.method == "POST":
         tallennus = request.form.get("tallennus")
 
-        loadGame(tallennus)
+        try:
+            loadGame(tallennus)
+        except (OSError, KeyError, ValueError, TypeError):
+            return render_template("peli_lataa.html", tallennukset=listaa_tallennukset(), virhe=True)
 
-        return render_template("peli.html")
+        return redirect(url_for("peli"))
 
-    tallennukset = listaa_tallennukset()
-
-    return render_template(
-        "peli_lataa.html",
-        tallennukset=tallennukset
-    )
+    return render_template("peli_lataa.html", tallennukset=listaa_tallennukset(), virhe=False)
 
 @app.route("/peli")
 def peli():
@@ -47,7 +49,7 @@ def tulokset():
 
 @app.route("/pelin_tilanne")
 def pelin_tilanne():
-    valinta = request.args.get("valinta", type=int)
+    valinta = request.args.get("valinta", -1, type=int)
     return jsonify(getGameState(valinta))
 
 @app.route("/uusi_peli_lataus")
