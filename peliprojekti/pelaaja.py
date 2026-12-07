@@ -53,45 +53,44 @@ class Pelaaja():
         if self.sijainti.lansi_estetty == True:
             tarinateksti += ("\nLänteen on pääsy estetty.")
 
-        tarinateksti += (f"\nPohjoisessa on {self.sijainti.pohjoisessa.nimi}.\nIdässä on {self.sijainti.idassa.nimi}.\nEtelässä on {self.sijainti.etelassa.nimi}.\nLännessä on {self.sijainti.lannessa.nimi}.")
-        
+        suunnat = [("Pohjoisessa", self.sijainti.pohjoisessa), ("Idässä", self.sijainti.idassa), ("Etelässä", self.sijainti.etelassa), ("Lännessä", self.sijainti.lannessa)]
+        for suunnan_nimi, huone in suunnat:
+            if huone.nimi == "ei mitään":
+                tarinateksti += (f"\n{suunnan_nimi} ei ole mitään.")
+            else:
+                tarinateksti += (f"\n{suunnan_nimi} on {huone.nimi}.")
+
         return tarinateksti
 
     def kayta_esine(self, esine_numero):
         esine_numero -= 1
         tarinateksti = "Numero ei ole listalla."
-        try:
-            if 0 <= esine_numero < len(self.esineet):
-                print (f"Käytitte seuraavan esineeen: {self.esineet[esine_numero].nimi}.")
-                tarinateksti = self.esineet[esine_numero].kayta_esine()
-        except IndexError:
-            print ("Numero ei ole listalla.")
+        if 0 <= esine_numero < len(self.esineet):
+            tarinateksti = self.esineet[esine_numero].kayta_esine()
         return tarinateksti
 
 
     def lisaa_esine(self, esine):
-        if self.tilavuusraja >= self.tilavuus + esine.tilavuus:
+        if self.tilavuusraja >= round(self.tilavuus + esine.tilavuus, 2):
             self.esineet.append(esine)
-            self.tilavuus += esine.tilavuus
-            tarinateksti = (f"Saitte seuraavan esineeen: {esine.nimi}.")
+            self.tilavuus = round(self.tilavuus + esine.tilavuus, 2)
+            tarinateksti = (f"Saitte seuraavan esineen: {esine.nimi}.")
             if esine.printtaaja == True:
                 tarinateksti += "\n" + esine.kayta_esine()
             return True, tarinateksti # Esineen lisääminen tapahtuu.
         else:
-            tarinateksti = (f"Esine ei mahdu tavaraluetteloonne. ({self.tilavuus} / {self.tilavuusraja}. Esineen tilavuus on {esine.tilavuus})")
+            tarinateksti = (f"Esine ei mahdu tavaraluetteloonne. ({self.tilavuus} / {self.tilavuusraja}. Esineen tilavuus on {esine.tilavuus}) Pudottakaa ensin jokin esine.")
             return False, tarinateksti # Esineen lisääminen ei tapahdu.
 
     def pudota_esine(self, esine_numero):
         esine_numero -= 1
         tarinateksti = "Numero ei ole listalla."
-        try:
-            if 0 <= esine_numero < len(self.esineet):
-                self.sijainti.esineet.append(self.esineet[esine_numero])
-                self.tilavuus -= self.esineet[esine_numero].tilavuus
-                tarinateksti = (f"Pudotitte maahan seuraavan esineeen: {self.esineet[esine_numero].nimi}.")
-                self.esineet.remove(self.esineet[esine_numero])
-        except IndexError:
-            print ("Numero ei ole listalla.")
+        if 0 <= esine_numero < len(self.esineet):
+            esine = self.esineet[esine_numero]
+            self.sijainti.esineet.append(esine)
+            self.tilavuus = round(self.tilavuus - esine.tilavuus, 2)
+            tarinateksti = (f"Pudotitte maahan seuraavan esineen: {esine.nimi}.")
+            self.esineet.remove(esine)
         return tarinateksti
 
     def luettele_esineet(self):

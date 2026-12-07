@@ -3,7 +3,8 @@ from peliprojekti.esineet import Esine, Luettava
 from peliprojekti.huoneet import Huone, Tyhja
 from peliprojekti.mekanismit import Mekanismi, Este, Kaivinkone
 from peliprojekti.pelaaja import Pelaaja
-import glob
+import os
+import re
 
 # -- Huoneet --
 
@@ -66,6 +67,13 @@ pelaaja = Pelaaja("Tilapäinen", huone_2_2, 20)
 
 esinevalinta = 0
 
+TALLENNUS_KANSIO = os.environ.get("TALLENNUS_KANSIO", "tallennukset")
+os.makedirs(TALLENNUS_KANSIO, exist_ok=True)
+
+def tiedostonimi(nimi):
+    puhdas = re.sub(r"[^\w\- ]", "", str(nimi)).strip()[:30]
+    return puhdas if puhdas else "pelaaja"
+
 # -- UUSI PELI --
 
 def peli_uusi(pelaajan_nimi, pelaajan_ika): # Uusi peli toimii, kuten pelin lataaminen yhtä poikkeusta lukuunottamatta
@@ -99,12 +107,13 @@ def peli_uusi(pelaajan_nimi, pelaajan_ika): # Uusi peli toimii, kuten pelin lata
 # -- PELIN LATAAMINEN --
 
 def listaa_tallennukset():
-    tallennukset = glob.glob("*.json")
-    return tallennukset
+    return sorted(tiedosto for tiedosto in os.listdir(TALLENNUS_KANSIO) if tiedosto.endswith(".json"))
 
 def peli_lataa(tallennus):
-    with open (f"{tallennus}", "r") as tallennus:
-        data_luettu = json.load(tallennus)
+    if tallennus not in listaa_tallennukset():
+        raise FileNotFoundError(tallennus)
+    with open(os.path.join(TALLENNUS_KANSIO, tallennus), "r", encoding="utf-8") as tiedosto:
+        data_luettu = json.load(tiedosto)
 
     # Tyhjennetään olemassa oleva data siltä varalta, että toinen peli ladataan kesken pelin
     pelaaja.esineet = []
@@ -316,5 +325,6 @@ def pelin_data_hae(pelaaja, tarinateksti, valikko):
     return tallennus_data
 
 def tallenna_peli(pelaaja):
-    with open (f"{pelaaja.nimi}.json", "w") as tallennus:
+    polku = os.path.join(TALLENNUS_KANSIO, tiedostonimi(pelaaja.nimi) + ".json")
+    with open(polku, "w", encoding="utf-8") as tallennus:
         json.dump(pelin_data_hae(pelaaja, "Peli on tallennettu", ["Liiku", "Katso ympärille", "Käytä esine tavaraluettelossa", "Nouki esine ympäristöstä", "Vuorovaikuta mekanismin kanssa"]), tallennus)

@@ -40,63 +40,55 @@ class Este(Mekanismi):
             tarinateksti = (self.toimintokuvaus)
 
             if self.vaihe == True:
-                
+
                 if self.esta_pohjoinen == True or self.esta_pohjoinen == False: # Esim. jos kirjoittaa "auto", mikään ei muutu käytettäessä mekanismia.
                     self.vaikutusalue.pohjoinen_estetty = self.esta_pohjoinen
                     if self.kaksisuuntainen:
                         self.vaikutusalue.pohjoisessa.etela_estetty = self.esta_pohjoinen
-                    tarinateksti += (f"\nPohjoinen estetty: {self.vaikutusalue.pohjoinen_estetty}!")
-                
+
                 if self.esta_ita == True or self.esta_ita == False:
                     self.vaikutusalue.ita_estetty = self.esta_ita
                     if self.kaksisuuntainen:
                         self.vaikutusalue.idassa.lansi_estetty = self.esta_ita
-                    tarinateksti += (f"\nItä estetty: {self.vaikutusalue.ita_estetty}!")
-                
+
                 if self.esta_etela == True or self.esta_etela == False:
                     self.vaikutusalue.etela_estetty = self.esta_etela
                     if self.kaksisuuntainen:
-                        self.vaikutusalue.etalassa.pohjoinen_estetty = self.esta_etela
-                    tarinateksti += (f"\nEtelä estetty: {self.vaikutusalue.etela_estetty}!")
-                
+                        self.vaikutusalue.etelassa.pohjoinen_estetty = self.esta_etela
+
                 if self.esta_lansi == True or self.esta_lansi == False:
                     self.vaikutusalue.lansi_estetty = self.esta_lansi
                     if self.kaksisuuntainen:
                         self.vaikutusalue.lannessa.ita_estetty = self.esta_lansi
-                    tarinateksti += (f"\nLänsi estetty: {self.vaikutusalue.lansi_estetty}!")
-                
+
                 if self.kertakayttoinen == True:
                     self.kaytettava = False
                     tarinateksti += (f"\nMekanismi {self.nimi} ei ole enää käytettävissä.")
                 self.vaihe = False
-            
+
             else:
-                tarinateksti += (f"Mekanismi {self.nimi} käytettiin taas.")
+                tarinateksti = (f"Käytitte mekanismia {self.nimi} uudelleen.")
 
                 if self.esta_pohjoinen == True or self.esta_pohjoinen == False:
                     self.vaikutusalue.pohjoinen_estetty = not self.esta_pohjoinen
-                    tarinateksti += (f"Pohjoinen estetty: {self.vaikutusalue.pohjoinen_estetty}!")
                     if self.kaksisuuntainen:
                         self.vaikutusalue.pohjoisessa.etela_estetty = not self.esta_pohjoinen
 
                 if self.esta_ita == True or self.esta_ita == False:
                     self.vaikutusalue.ita_estetty = not self.esta_ita
-                    tarinateksti += (f"Itä estetty: {self.vaikutusalue.ita_estetty}!")
                     if self.kaksisuuntainen:
                         self.vaikutusalue.idassa.lansi_estetty = not self.esta_ita
 
                 if self.esta_etela == True or self.esta_etela == False:
                     self.vaikutusalue.etela_estetty = not self.esta_etela
-                    tarinateksti += (f"Etelä estetty: {self.vaikutusalue.etela_estetty}!")
                     if self.kaksisuuntainen:
-                        self.vaikutusalue.etalassa.pohjoinen_estetty = not self.esta_etela
+                        self.vaikutusalue.etelassa.pohjoinen_estetty = not self.esta_etela
 
                 if self.esta_lansi == True or self.esta_lansi == False:
                     self.vaikutusalue.lansi_estetty = not self.esta_lansi
-                    tarinateksti += (f"Länsi estetty: {self.vaikutusalue.lansi_estetty}!")
                     if self.kaksisuuntainen:
                         self.vaikutusalue.lannessa.ita_estetty = not self.esta_lansi
-                
+
                 self.vaihe = True
         return tarinateksti
 
@@ -120,6 +112,7 @@ class Kaivinkone(Este):
             self.kytkin = False
             tarinateksti = ("Edessänne on viisi kahvaa, kolme poljinta ja kaksi nappia. Missään ei ole ohjeita. Avain on jo koneessa, mutta kone ei ole käynnissä.")
             return tarinateksti
+
     def toiminto(self, pelaaja, numerovalinta): # Toteutuu vain, jos pelaaja on edellämainitussa kaivinkone-valikossa.
         if numerovalinta == 1:
             if self.virta == False:
@@ -197,6 +190,7 @@ class Kaivinkone(Este):
                         self.vaikutusalue.etela_estetty = False
                         self.vaikutusalue.etelassa.pohjoinen_estetty = False
                         pelaaja.nykyinen_valikko = "pelaajavalikko"
+                        return tarinateksti
                     tarinateksti = ("Kaivuri liikkuu taaksepäin.")
                     self.etaisyys -= 1
                     return tarinateksti
@@ -253,3 +247,6 @@ class Kaivinkone(Este):
                 return tarinateksti
         elif numerovalinta == 0:
             pelaaja.nykyinen_valikko = "pelaajavalikko"
+            tarinateksti = ("Poistuitte kaivinkoneesta.")
+            return tarinateksti
+        return ("Mitään ei tapahdu.")
