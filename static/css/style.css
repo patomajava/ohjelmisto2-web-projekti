@@ -173,6 +173,13 @@ a:hover {
     border-left: 2px solid var(--color-water-dark);
 }
 
+.voitto{
+    padding: 20px 24px;
+    background: rgba(0, 0, 0, 0.22);
+    border-left: 2px solid var(--color-water-dark);
+    text-align: center;
+}
+
 .tarinateksti p {
     color: #d3ccbb;
     line-height: 1.9;
