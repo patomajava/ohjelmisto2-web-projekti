@@ -9,16 +9,6 @@
 </head>
 <body>
 
-    <!-- VÄLIAIKAINEN NAVIGOINTI: poistetaan myöhemmin -->
-    <nav class="valiaikainen-nav">
-        <span>Väliaikainen navigointi:</span>
-        <a href="{{url_for('index')}}">Etusivu</a>
-        <a href="{{url_for('peli_uusi')}}">Uusi peli</a>
-        <a href="{{url_for('peli_lataa')}}">Lataa peli</a>
-        <a href="{{url_for('peli')}}">Peli</a>
-        <a href="{{url_for('tulokset')}}">Tulokset</a>
-    </nav>
-
     <main class="sivu lomake-sivu">
 
         <h1 class="sivun-otsikko">Lataa peli</h1>
@@ -27,6 +17,9 @@
             
             <h2>Valitse tallennus</h2>
             <p class="lomake-kuvaus">Valitse tallennettu peli jatkaaksesi siitä, mihin jäit.</p>
+            {% if virhe %}
+            <p class="lomake-kuvaus">Tallennuksen lataus epäonnistui. Valitse toinen tallennus.</p>
+            {% endif %}
 
             <form action="{{ url_for('peli_lataa') }}" class="lomake" method="POST">
                 <div class="kentta">

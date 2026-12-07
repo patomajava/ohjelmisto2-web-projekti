@@ -8,17 +8,6 @@
     <script src="{{url_for('static', filename='js/scripts.js')}}" defer></script>
 </head>
 <body>
-
-    <!-- VÄLIAIKAINEN NAVIGOINTI: poistetaan myöhemmin -->
-    <nav class="valiaikainen-nav">
-        <span>Väliaikainen navigointi:</span>
-        <a href="{{url_for('index')}}">Etusivu</a>
-        <a href="{{url_for('peli_uusi')}}">Uusi peli</a>
-        <a href="{{url_for('peli_lataa')}}">Lataa peli</a>
-        <a href="{{url_for('peli')}}">Peli</a>
-        <a href="{{url_for('tulokset')}}">Tulokset</a>
-    </nav>
-
     <main class="sivu">
 
         <h1 class="sivun-otsikko">Pelin otsikko</h1>
@@ -45,17 +34,23 @@
                 pelaajahahmon nimen mukaan, tai poistua pelistä.
             </p>
             <p>
-                Valtaosa toiminnoista suoritetaan näytön alaosassa olevien nappien kautta.
-                Pelistä poistutaan vasemman alakulman kautta.
+                Valtaosa toiminnoista suoritetaan näytön alaosassa olevien numeronappien kautta.
+                Pelin teksti ja nykyiset valinnat näkyvät ylhäällä, ja valitsette toiminnon
+                painamalla sen numeroa vastaavaa nappia.
+                Pelistä poistutaan "Tallenna ja poistu pelistä" -napilla, joka tallentaa pelin.
             </p>
             <p>
                 Vasemmalla lukee huoneessa sijaitsevat esineet ja mekanismit.
-                Oikealla lukee lista pelaajan esineistä ja tavaraluettelossa oleva tila.
+                Oikealla lukee lista pelaajan esineistä.
             </p>
             <p>
                 Pelissä käytetään neljää pääilmansuuntaa navigointiin.
                 Jos haluatte esimerkiksi liikkua länteen, valitkaa "Liiku"-toiminto
-                ja painakaa [numero].
+                (1) ja painakaa sen jälkeen länttä vastaavaa numeroa (4).
+            </p>
+            <p>
+                Esineitä voi noukkia huoneesta, käyttää ja pudottaa tavaraluettelosta.
+                Tavaraluettelonne tila on rajallinen, joten kaikkea ei voi kantaa mukana.
             </p>
             <p>
                 Pelissä mekanismeiksi luetaan kaikki toiminnalliset asiat,

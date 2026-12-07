@@ -9,16 +9,6 @@
 </head>
 <body>
 
-    <!-- VÄLIAIKAINEN NAVIGOINTI: poistetaan myöhemmin -->
-    <nav class="valiaikainen-nav">
-        <span>Väliaikainen navigointi:</span>
-        <a href="{{url_for('index')}}">Etusivu</a>
-        <a href="{{url_for('peli_uusi')}}">Uusi peli</a>
-        <a href="{{url_for('peli_lataa')}}">Lataa peli</a>
-        <a href="{{url_for('peli')}}">Peli</a>
-        <a href="{{url_for('tulokset')}}">Tulokset</a>
-    </nav>
-
     <main class="sivu lomake-sivu">
 
         <h1 class="sivun-otsikko">Pelaajan tiedot</h1>
@@ -38,7 +28,7 @@
                 </div>
                     <div class="nappirivi">
                         <input id="aloita" class="nappi nappi-paa" value="Aloita" type="submit">
-                        <button id="poistu" class="nappi">Palaa päävalikkoon</button>
+                        <button id="poistu" class="nappi" type="button">Palaa päävalikkoon</button>
                     </div>
             </form>
 
