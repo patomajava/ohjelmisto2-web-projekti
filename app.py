@@ -13,7 +13,11 @@ def peli_uusi():
     if request.method == "POST":
 
         nimi = (request.form.get("pelaajan_nimi") or "").strip()
-        ika = (request.form.get("pelaajan_ika") or "").strip()
+        try:
+            ika = int(request.form.get("pelaajan_ika") or "")
+        except ValueError:
+            return render_template("peli_uusi.html")
+            
 
         if not nimi or not ika:
             return render_template("peli_uusi.html")
