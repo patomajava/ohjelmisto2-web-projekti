@@ -124,3 +124,18 @@ function esineet_ja_mekanismit(data) {
 if (document.getElementById("nykyinen_huone")) {
     uusiPeli();
 }
+
+document.addEventListener("keydown", function(event) {
+    const nappi = event.key;
+    if (nappi >= "0" && nappi <= "9") {
+        let i;
+        if (nappi === "0") {
+            i = 9;
+        } else {
+            i = Number(nappi) - 1;
+        }
+        if (valintanapit[i]) {
+            valintanapit[i].click();
+        }
+    }
+});
