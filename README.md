@@ -1,10 +1,10 @@
-# Ohjelmisto 2 - Web-projekti
+# Ohjelmisto 2 - Web-peliprojekti
 
 ## Peliprojekti
 
 Postapokalyptinen tekstiseikkailu selaimessa. Heräätte janoon, ja juomavettä on vain presidentin huvilassa. Peli päättyy, kun löydätte Graalin maljan.
 
-# Ominaisuudet
+## Ominaisuudet
 
 - Huoneita, joiden välillä liikutaan ilmansuuntien mukaan. Voivat sisältää esineitä ja mekanismeja.
 - Esineitä, joita voi noukkia, käyttää ja pudottaa (tavaraluettelon tilavuusraja on 10).
@@ -12,17 +12,17 @@ Postapokalyptinen tekstiseikkailu selaimessa. Heräätte janoon, ja juomavettä 
 - Pelin tallennus JSON-tiedostoon pelaajan nimellä.
 - Voittosivu, kun Graalin malja löytyy.
 
-# Vaatimukset
+## Vaatimukset
 
 - Python 3.10 tai uudempi.
 - Flask.
 
-# Palvelimen käynnistäminen
+## Palvelimen käynnistäminen
 
 - Palvelimen voi käynnistää paikallisena suorittamalla app.py-tiedoston.
-- {Renderiin omat ohjeet}
+- Ohjelman saa käynnistettyä Renderissä käyttämällä tätä linkkiä: https://ohjelmisto2-web-peliprojekti.onrender.com/
 
-# Pelaaminen
+## Pelaaminen
 
 1. Aloita uusi peli etusivulta ja anna nimi ja ikä.
 2. Pelin teksti ja kunkin numeronäppäimen toiminto näkyvät ylhäällä. Valitse toiminto painamalla valikon numeroa vastaavaa nappia (1-10).
@@ -30,7 +30,7 @@ Postapokalyptinen tekstiseikkailu selaimessa. Heräätte janoon, ja juomavettä 
 4. "Tallenna ja poistu pelistä" -nappi tallentaa pelin ja palaa etusivulle.
 5. Peli päättyy, kun saatte Graalin maljan.
 
-# Tiedostorakenne
+## Tiedostorakenne
 
 - app.py: Flask-palvelin ja reitit.
 - peliprojekti/main.py: pelin maailma, pelaajan vuorot ja tallentaminen.
@@ -42,12 +42,6 @@ Postapokalyptinen tekstiseikkailu selaimessa. Heräätte janoon, ja juomavettä 
 - templates/: HTML-sivut.
 - static/: CSS ja JavaScript.
 
-# Tekijät
+## Tekijät
 
-**Aatu**
-
-**Edi (Pelilogiikan kehittäminen, bugien korjaaminen)**
-
-**Lauri**
-
-**Wille**
+**Aatu, Edi, Lauri, Wille**
